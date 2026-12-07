@@ -86,8 +86,11 @@ Start these once most batch PRs are on `main` (tracked in Kim's TODO list):
 - Tier B (B1-B8): rewrite merged roadmaps to consume batch PRs.
 - Tier C remainder: C4 SoergelBimodules, C6 h/s-cobordism and two-parameter Cerf theory, C7
   GeometricMotivicIntegration, C8 DG versus stable infinity-categories, C9 smaller items.
-- New gaps found after the audit: SingularRicciFlows; BGG category O; Brundan-Kleshchev
+- New gaps found after the audit: BGG category O; Brundan-Kleshchev
   (cyclotomic Hecke / KLR isomorphism); Chapman's topological invariance of Whitehead torsion;
   s-cobordism theorem and Kirby calculus (overlaps C6); motivic integration (overlaps C7); a
   KacMoodyPartII extension for Lusztig's canonical basis of tensor products; MotivesAndAlgebraicCycles
   §5.2 as a corollary of the Hopf-algebroid reconstruction of TannakianCategoriesAndHopfAlgebroids (3786).
+
+Pulled forward (Kim, 2026-12-07): SingularRicciFlows, written now because the Ricci-flow layers of
+DiffeomorphismGroupsOfThreeManifolds (4019) consume it.
