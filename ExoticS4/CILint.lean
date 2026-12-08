@@ -2048,6 +2048,7 @@ import ExoticS4.Paper.PageDenominatorImage
 import ExoticS4.Paper.PageEstimate.Braid
 import ExoticS4.Paper.PageEstimate.CapCoend
 import ExoticS4.Paper.PageEstimate.CounitEntry
+import ExoticS4.Paper.PageEstimate.FourHoledSkein
 import ExoticS4.Paper.PageEstimate.Framing
 import ExoticS4.Paper.PageEstimate.Geometry
 import ExoticS4.Paper.PageEstimate.HoopCap
@@ -2064,6 +2065,7 @@ import ExoticS4.Paper.PageEstimate.PlacedTranslation
 import ExoticS4.Paper.PageEstimate.PointedCounit
 import ExoticS4.Paper.PageEstimate.RegularModule
 import ExoticS4.Paper.PageEstimate.ResidueEdge
+import ExoticS4.Paper.PageEstimate.ResidueEdgeCohomology
 import ExoticS4.Paper.PageEstimate.ResidueEdgeTop
 import ExoticS4.Paper.PageEstimate.ResidueModule
 import ExoticS4.Paper.PageEstimate.ResidueTest
@@ -2071,6 +2073,7 @@ import ExoticS4.Paper.PageEstimate.Results
 import ExoticS4.Paper.PageEstimate.Support
 import ExoticS4.Paper.PageEstimate.TestModel
 import ExoticS4.Paper.PageEstimate.TestSupport
+import ExoticS4.Paper.PageEstimate.TraceSupport
 import ExoticS4.Paper.PageEstimate.TranslatedBar
 import ExoticS4.Paper.PageEstimate.UpperTruncation
 import ExoticS4.Paper.PagePlacedEndActions
