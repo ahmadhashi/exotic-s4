@@ -456,6 +456,7 @@ import ExoticS4.Lib.Gl2.Tangle.Movie.Reversal
 import ExoticS4.Lib.Gl2.Tangle.Movie.SignedEvaluator
 import ExoticS4.Lib.Gl2.Tangle.Movie.SignedR3Events
 import ExoticS4.Lib.Gl2.Tangle.Movie.SingleHom
+import ExoticS4.Lib.Gl2.Tangle.Movie.SplitKunneth
 import ExoticS4.Lib.Gl2.Tangle.Movie.Symmetry
 import ExoticS4.Lib.Gl2.Tangle.Movie.TransportedClipFragments
 import ExoticS4.Lib.Gl2.Tangle.Movie.TransportedDiskClips
