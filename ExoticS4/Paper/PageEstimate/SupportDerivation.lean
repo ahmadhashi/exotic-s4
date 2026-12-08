@@ -5,11 +5,13 @@ statements of the paper and from Propositions 7.2 and 7.3.
 module
 
 public import ExoticS4.Paper.Heart.FilteredSource
+public import ExoticS4.Paper.Heart.QuantumLayer
 public import ExoticS4.Paper.PageEstimate.TestedShift
 public import ExoticS4.Paper.PageEstimate.ElementaryBound
 public import ExoticS4.Paper.PageEstimate.UpperSeries
 public import ExoticS4.Paper.PageEstimate.TestModel
 public import ExoticS4.Lib.Homological.DGCat.LeftModuleSuspension
+public import ExoticS4.Lib.Homological.DGCat.BarEvenNilpotence
 
 /-!
 # The intersection induction, from the heart
@@ -39,14 +41,19 @@ The three sections of the paper:
   induction on the total width, for a test module bounded above in `h`. The remaining
   hypotheses are that a width-zero test is a retract of a module built from shifted free
   modules (X 6923–6930) and, at positive width, the product `s` of the leading sweep coefficients
-  with its local nilpotence (X 6936–6949) and the construction of its cone from tests of
-  finitely many labels of smaller width with shifts independent of the lift (X 6950–6954).
+  with its local nilpotence on the cohomology of the marked Hom at every object
+  (X 6936–6945) and the construction of its cone from tests of finitely many labels of
+  smaller width with shifts independent of the lift (X 6950–6954). That `s` is then locally
+  nilpotent on the tests (X 6945–6949) is `DGCat.Sweep.onH_locallyNilpotent`.
   The bound on that cone is `DGCat.UpperSeries.cohHLE` (`PageEstimate/UpperSeries.lean`).
 * `TubeReduction`, `TubeReduction.series`: **Lemma X:11.5**, the induction on width that
   removes a regular fiber (X 7113–7135), used for the closures of Section X:11.5. The
   perverse bound on the cone of the map of Lemma X:11.4 is proved from
   `DGCat.SimpleLabels`, and its composition series (`TubeReduction.factor_series`) from a
-  finite filtration of the power by shifted simples, in any order. The remaining hypotheses
+  finite filtration of the power by shifted simples, in any order, whose factors other than
+  `L(n + 2)` are shifts of simples `L(m)`, `m ≤ n`: the placement of `L(m)⟨a, b⟩` is built
+  with shifts at least `a + b` because the shift is exact (`Series.bishift`,
+  `Series.transfer_bishift_yoneda` in `PageEstimate/TestedShift.lean`). The remaining hypotheses
   are the lower bound of `X(V^{⊗n})` (X 7113–7121, which contains the estimate for the
   auxiliary slope `Z`), the map of Lemma X:11.4, the start of the induction and the two
   filtrations.
@@ -67,11 +74,16 @@ The three sections of the paper:
   products of irreducible labels, and the tests are those of the placements. The source
   `g = L(r) ⊠ P` of Lemma X:11.4 need not be simple: it is filtered by simples of perverse
   degree zero, and the map `g⟨d, -d⟩ → S` is a monomorphism of the heart
-  (`Heart/FilteredSource.lean`). The perverse bounds on the fibers of the two maps are proved
-  from `DGCat.ExactStacking` (`CrossingStep.proj_cohGE`, `Heart/ThroughState.lean`), and the
+  (`Heart/FilteredSource.lean`). It is the composite of the inclusion of `g⟨d, -d⟩` in the
+  bottom quantum layer of `S` and the inclusion of that layer, and the second is injective on
+  perverse cohomology by Proposition X:7.2(2) (X 6997–7001, `Heart/QuantumLayer.lean`). The
+  perverse bounds on the fibers of the two maps are proved from `DGCat.ExactStacking`
+  (`CrossingStep.proj_cohGE`, `Heart/ThroughState.lean`), and the
   shifts of the tests of `g⟨d, -d⟩` and `g'⟨-d', d'⟩` from `TestedShift.of_shift`. The
   remaining hypotheses are the placement, the objects `g`, `g'` with their shifts, the maps
-  themselves with the injectivity of the first, the isotopy between the two stacks, the two
+  themselves (for the first, the bottom quantum layer with the quantum shifts of its factors
+  and of the factors of the higher layers, X 6988–6996, and the injectivity of the inclusion
+  of the socle, X 7036–7060), the isotopy between the two stacks, the two
   unshifted comparisons of tests, and two finite filtrations by shifted simples, in any
   order: one of the positive stack by the factors of `g⟨d, -d⟩` and shifts of other simples
   of smaller intersection (`StackFactors`, X 6983–6984, 7061–7063; for the stack of `γ_(1,2)`
@@ -149,6 +161,39 @@ theorem Hdeg_eq_bot (ha : 0 < a) (nil : ∀ ξ, ∃ N : ℕ, (s.onH T)^[N] ξ = 
   obtain ⟨N, hN⟩ := nil ξ
   exact (Submodule.mem_bot k).2 (key N h q ξ hh hξ hN)
 
+/-- The underlying linear maps of a map `L⟨2m, b⟩ → L` are even operators on `L`. -/
+theorem app_mem_evenEnds {m : ℤ} (s : Sweep L (2 * m) b) (c : C.Obj) :
+    ((s.app c).f : Module.End k (L.obj c).V) ∈ GComplex.evenEnds (L.obj c) :=
+  GComplex.mem_evenEnds_of_shift m b
+    (fun h q x hx => (s.app c).deg_le _ _ (show x ∈ (L.obj c).deg (h + 2 * m - 2 * m)
+      (q + b - b) by rwa [add_sub_cancel_right, add_sub_cancel_right]))
+    (fun x => (s.app c).comm_apply x)
+
+/-- **Local nilpotence passes to the tests** (X 6945–6949): "On each layer of the bar for
+tensor with `N`, tensoring over the ground field gives the same local nilpotence on
+cohomology. Every class comes from a finite skeleton. Some power of `s` lowers its
+filtration, so after finitely many such decreases it vanishes." If `s : L⟨2m, b⟩ → L` is
+locally nilpotent on the cohomology of `L` at every object, it is locally nilpotent on the
+tested cohomology `H(T ⊗ᴸ L)`, for every right module `T`. -/
+theorem onH_locallyNilpotent {m : ℤ} (s : Sweep L (2 * m) b)
+    (nil : ∀ (c : C.Obj) (ξ : (L.obj c).H),
+      ∃ N : ℕ, (GComplex.Hom.bishiftMapH (A := L.obj c) (s.app c))^[N] ξ = 0)
+    (ξ : (barTensor T L).H) : ∃ N : ℕ, (s.onH T)^[N] ξ = 0 := by
+  have hact : ∀ a' b' (f : (C.Hom a' b').V) (x : (L.obj a').V),
+      (s.app b').f (L.actL a' b' f x) = L.actL a' b' f ((s.app a').f x) :=
+    fun a' b' f x => s.app_actL a' b' f x
+  have e : s.onH T = GComplex.evenMapH _
+      (barMapV_mem_evenEnds T (L := L) (g := fun c => (s.app c).f) s.app_mem_evenEnds hact) := by
+    refine LinearMap.ext fun η => ?_
+    obtain ⟨x, hx, rfl⟩ := GComplex.exists_cls η
+    exact GComplex.cls_congr _ _ _ ((barMapV_comp false false T _ _ x).trans
+      (barMapV_congr false T (fun _ _ => rfl) x))
+  obtain ⟨N, hN⟩ := barMapV_locallyNilpotent T (L := L) (g := fun c => (s.app c).f)
+    s.app_mem_evenEnds hact (fun c η => by
+      obtain ⟨N, hN⟩ := nil c η
+      exact ⟨N, (pow_apply_eq_iterate _ N η).trans hN⟩) ξ
+  exact ⟨N, by rw [e, ← pow_apply_eq_iterate]; exact hN⟩
+
 end Sweep
 
 end ExoticS4.DGCat
@@ -192,16 +237,21 @@ structure UpperInputs (G : PageTestGeometry R pt) (T : R.RightModule) : Prop whe
     ∃ i₀ : ℤ, ∀ a : l.Relift, UpperFreeRetract pt i₀ (G.test a.val)
   /-- Positive width (X 6931–6954). "Let `s` be the product of the leading sweep
   coefficients for the two orientations. By Theorem F:4.4 their lift translations cancel and
-  their bidegrees add to `(2m, -2m)`." At every lift `s` is a map `l⟨2m, -2m⟩ → l` that
-  "acts locally nilpotently on `H(D(l))`", and its cone is a "finite smaller-width
-  construction": it is built from the tests of finitely many labels of smaller total width,
-  at lifts that may depend on the lift of `l`, with shifts bounded independently of the lift
-  ("Exterior torus translations preserve the construction and its shifts"). -/
+  their bidegrees add to `(2m, -2m)`." At every lift `s` is a map `l⟨2m, -2m⟩ → l` that is
+  locally nilpotent on the cohomology of the marked Hom `hom(e, l)` at every object `e`
+  ("Its action therefore lowers the finite skeletal filtration of each class and is locally
+  nilpotent. Vacuum fractions preserve this conclusion", X 6943–6945; that it then "acts
+  locally nilpotently on `H(D(l))`" is `DGCat.Sweep.onH_locallyNilpotent`), and its cone is
+  a "finite smaller-width construction": it is built from the tests of finitely many labels
+  of smaller total width, at lifts that may depend on the lift of `l`, with shifts bounded
+  independently of the lift ("Exterior torus translations preserve the construction and its
+  shifts"). -/
   sweep : ∀ l : G.Label, 0 < G.totalWidth l →
     ∃ (m i₀ : ℤ) (terms : List G.Label), 0 < m ∧
       (∀ l' ∈ terms, G.totalWidth l' < G.totalWidth l) ∧
       ∀ a : l.Relift, ∃ s : Sweep (G.test a.val) (2 * m) (-(2 * m)),
-        (∀ ξ, ∃ N : ℕ, (s.onH T)^[N] ξ = 0) ∧
+        (∀ (c : R.Obj) (ξ : ((G.test a.val).obj c).H), ∃ N : ℕ,
+            (GComplex.Hom.bishiftMapH (A := (G.test a.val).obj c) (s.app c))^[N] ξ = 0) ∧
           UpperSeries (WidthTerm G T terms) i₀ (LeftModule.cone s)
 
 variable {G T}
@@ -245,7 +295,7 @@ theorem UpperInputs.exists_upper (I : UpperInputs G T) {n₀ : ℤ} (hT : (T.obj
       exact ht h q hne (hV l' hl' a' _ _ (by omega))
     have hc' : (barTensor T (LeftModule.cone s)).CohHLE (V + i₀ - 2 * m + 1 + 2 * m - 1) :=
       fun h q hh => hc h q (by omega)
-    exact fun h q hh => s.Hdeg_eq_bot (by omega) nil hc' hh
+    exact fun h q hh => s.Hdeg_eq_bot (by omega) (s.onH_locallyNilpotent nil) hc' hh
 
 variable (G T)
 
@@ -272,7 +322,7 @@ theorem SmallerFactor.cohGE {l : G.Label}
   have := ih l' hlt _ _ hs
   omega
 
-variable (G)
+variable (G T)
 
 /-- The map of tests induced by a closed map `u : X → Y` of bidegree `(0, 0)` of a category
 `P` placed in the reflected model by `place` (the page category, placed with the fixed
@@ -381,7 +431,9 @@ theorem PlacedFiltration.of_filteredSource {P : DGCat k} {place : P.DGFunctor G.
 tube, reflected, with its simples `L`, and `place` its placement in the lifted exterior with
 everything else fixed. `simple n` is the simple `L(n)` on the longitude parallels and
 `power n` is `X(V^{⊗n})⟨-b⟩`, the full power surrounded by a regular fiber, with
-`δ(b) = -1`. -/
+`δ(b) = -1`. The elementary systems are generated with shifts (X 7075–7077): the modules built
+are built from the modules that are, on tests, shifts of base modules
+(`ShiftedBase T base`), so every statement is about unshifted placements. -/
 structure TubeReduction {A : DGCat k} (place : A.DGFunctor G.C) {ι : Type} (L : ι → A.Obj)
     (base : ℤ → R.LeftModule → Prop) where
   /-- The simple of highest weight `n`. -/
@@ -396,40 +448,46 @@ structure TubeReduction {A : DGCat k} (place : A.DGFunctor G.C) {ι : Type} (L :
   proj_deg : ∀ n, proj n ∈ (A.Hom (power n) (L (simple (n + 2)))).deg 0 0
   proj_ne : ∀ n, (A.Hom (power n) (L (simple (n + 2)))).cls (proj n) (proj_closed n) ≠ 0
   /-- "The empty input and one strand start this induction." (X 7135.) -/
-  start_zero : Series base 0 (vacuumHom G.vacuum (place.obj (L (simple 0))))
-  start_one : Series base 0 (vacuumHom G.vacuum (place.obj (L (simple 1))))
+  start_zero : Series (ShiftedBase T base) 0 (vacuumHom G.vacuum (place.obj (L (simple 0))))
+  start_one : Series (ShiftedBase T base) 0 (vacuumHom G.vacuum (place.obj (L (simple 1))))
   /-- "The other term, `X(V^{⊗n})⟨-b⟩`, has an outer regular fiber and shift `+1` in `δ`"
   (X 7131–7132): it is built with shifts at least one once the simples of width at most `n`
   are built. -/
-  power_series : ∀ n, (∀ m ≤ n, Series base 0 (vacuumHom G.vacuum (place.obj (L (simple m))))) →
-    Series base 1 (vacuumHom G.vacuum (place.obj (power n)))
+  power_series : ∀ n,
+    (∀ m ≤ n, Series (ShiftedBase T base) 0 (vacuumHom G.vacuum (place.obj (L (simple m))))) →
+      Series (ShiftedBase T base) 1 (vacuumHom G.vacuum (place.obj (power n)))
   /-- The factors, other than `L(n + 2)⟨b⟩`, of a finite filtration of the power by shifted
   simples, in any order: the states of the cube of resolutions of the regular fiber, with
   their powers filtered by simples (Lemma X:11.4, X 6976–6980, 7064–7066). -/
   powerFactors : ℕ → Multiset (ShiftLabel ι)
   power_filtration : ∀ n, ∃ e, SimpleFiltration L false
     ((simple (n + 2), 0, 0) ::ₘ powerFactors n) e (A.yoneda (power n))
-  /-- The other factors have "widths at most `n`" (X 7129): they are shifts of other simples,
-  and once the simples of width at most `n` are built, each of them, placed, is built from
-  the base modules with the shift of its degree. -/
-  factor_small : ∀ n, (∀ m ≤ n, Series base 0 (vacuumHom G.vacuum (place.obj (L (simple m))))) →
-    ∀ x ∈ powerFactors n, x.1 ≠ simple (n + 2) ∧
-      Series base x.deg (G.vacuum.transfer place (shiftedSimple L x))
+  /-- The other factors have "widths at most `n`" (X 7129): each is a shift of a simple
+  `L(m)`, `m ≤ n`, other than `L(n + 2)`. There is no condition on the shifts. -/
+  factor_small : ∀ n, ∀ x ∈ powerFactors n, x.1 ≠ simple (n + 2) ∧ ∃ m ≤ n, x.1 = simple m
 
-variable {G}
+variable {G T}
 
 /-- **The composition series of the cone of Lemma X:11.4 in the tube** (X 7128–7129, "The
 triangle in the lemma has a cone with nonnegative lower bound and widths at most `n`"), from
-the filtration of the power and Proposition X:7.2(2). -/
+the filtration of the power and Proposition X:7.2(2). The placement of a factor
+`L(m)⟨a, b⟩` is built with shifts at least `a + b` once the placement of `L(m)` is built with
+shifts at least zero (`Series.transfer_bishift_yoneda`). -/
 theorem TubeReduction.factor_series {A : DGCat k} {place : A.DGFunctor G.C} {ι : Type}
     {L : ι → A.Obj} {base : ℤ → R.LeftModule → Prop} (S : A.SimpleLabels L)
-    (D : TubeReduction G place L base) (n : ℕ)
-    (hm : ∀ m ≤ n, Series base 0 (vacuumHom G.vacuum (place.obj (L (D.simple m))))) :
-    PlacedFiltration G place L base (D.proj n) (D.proj_closed n) (D.proj_deg n) := by
+    (D : TubeReduction G T place L base) (n : ℕ)
+    (hm : ∀ m ≤ n,
+      Series (ShiftedBase T base) 0 (vacuumHom G.vacuum (place.obj (L (D.simple m))))) :
+    PlacedFiltration G place L (ShiftedBase T base) (D.proj n) (D.proj_closed n)
+      (D.proj_deg n) := by
   obtain ⟨e, F⟩ := D.power_filtration n
-  exact PlacedFiltration.of_stackFiltration S F (D.factor_small n hm)
+  refine PlacedFiltration.of_stackFiltration S F (fun x hx => ⟨(D.factor_small n x hx).1, ?_⟩)
     (S.cone_to_simple_cohGE (D.power_bound n) (D.proj n) (D.proj_closed n) (D.proj_deg n)
       (D.proj_ne n))
+  obtain ⟨-, m, hmn, hxm⟩ := D.factor_small n x hx
+  have h := hm m hmn
+  rw [← hxm] at h
+  exact Series.transfer_bishift_yoneda G.vacuum place (L x.1) x.2.1 x.2.2 h
 
 /-- **Lemma X:11.5, the induction on width** (X 7129–7135): "We can therefore induct on width,
 applying the construction to the smaller simples on the first side and to the inner power of
@@ -437,23 +495,22 @@ width `n` on the second." Every simple of the tube is built from the base module
 shifts at least zero. Proposition X:7.2(2) gives the perverse bound on the cone
 (`DGCat.SimpleLabels.cone_to_simple_cohGE`). -/
 theorem TubeReduction.series {A : DGCat k} {place : A.DGFunctor G.C} {ι : Type} {L : ι → A.Obj}
-    {base : ℤ → R.LeftModule → Prop} (S : A.SimpleLabels L) (D : TubeReduction G place L base)
-    (n : ℕ) : Series base 0 (vacuumHom G.vacuum (place.obj (L (D.simple n)))) := by
+    {base : ℤ → R.LeftModule → Prop} (S : A.SimpleLabels L) (D : TubeReduction G T place L base)
+    (n : ℕ) :
+    Series (ShiftedBase T base) 0 (vacuumHom G.vacuum (place.obj (L (D.simple n)))) := by
   induction n using Nat.strong_induction_on with
   | _ n ih =>
     match n, ih with
     | 0, _ => exact D.start_zero
     | 1, _ => exact D.start_one
     | n + 2, ih =>
-      have hm : ∀ m ≤ n, Series base 0 (vacuumHom G.vacuum (place.obj (L (D.simple m)))) :=
-        fun m hm => ih m (by omega)
+      have hm : ∀ m ≤ n, Series (ShiftedBase T base) 0
+          (vacuumHom G.vacuum (place.obj (L (D.simple m)))) := fun m hm => ih m (by omega)
       exact Series.fiber (placedMap G place (D.proj n) (D.proj_closed n) (D.proj_deg n))
         (Series.mono (show (0 : ℤ) ≤ 1 by omega) (D.power_series n hm))
         (Series.mono (show (0 : ℤ) - 1 ≤ 0 by omega) ((D.factor_series S n hm).series S
           (S.cone_to_simple_cohGE (D.power_bound n) (D.proj n) (D.proj_closed n) (D.proj_deg n)
             (D.proj_ne n))))
-
-variable (T)
 
 /-- **One step of the kernel argument of Section X:11.5** (X 7236–7279), at level `s`. There
 is a map `f : M⟨2, -2⟩ → M'` ("Including the all-through term gives `f : l⟨2, -2⟩ → l`",
@@ -462,8 +519,6 @@ to prove nonnegative support for this shifted cone […]. Its shift adds one to 
 degree of every resolution" (X 7277–7278). -/
 def PassStep (base : ℤ → R.LeftModule → Prop) (s : ℤ) (M M' : R.LeftModule) : Prop :=
   ∃ f : (M.bishift 2 (-2)).Hom M', Series base (s - 1) (LeftModule.cone f)
-
-variable {T}
 
 /-- **The exact segment** (X 7268–7274): a tested class of `M` of `δ < s` is not in the kernel
 of `f`. The test of `M⟨2, -2⟩` is the shift of the test of `M` (`TestedShift.bishift`). -/
@@ -519,7 +574,7 @@ theorem total (r : Closures) : r.cored = true ∨ 1 + r.outside + 0 = 0 := by
 
 end Closures
 
-variable (G)
+variable (G T)
 
 /-- **The closure on `Q` in one row of the table**, reduced by Lemma X:11.5 (X 7075–7082,
 used at X 7401–7402 and 7419–7420). `A` is the category of the filling tube, reflected, with
@@ -539,33 +594,36 @@ structure TubeClosure (base : ℤ → R.LeftModule → Prop) (s : ℤ) (cored : 
   /-- The placement of the tube. -/
   place : A.DGFunctor G.C
   /-- Lemma X:11.5 at this placement. -/
-  reduction : TubeReduction G place L
+  reduction : TubeReduction G T place L
     (fun n M => (cored = true → ∀ m, base m M) ∧ (cored = false → base (n + s) M))
   /-- The width of the closure. -/
   width : ℕ
 
-variable {G}
+variable {G T}
 
 /-- The test of the closure. -/
 def TubeClosure.term {base : ℤ → R.LeftModule → Prop} {s : ℤ} {cored : Bool}
-    (c : TubeClosure G base s cored) : R.LeftModule :=
+    (c : TubeClosure G T base s cored) : R.LeftModule :=
   vacuumHom G.vacuum (c.place.obj (c.L (c.reduction.simple c.width)))
 
-/-- **Lemma X:11.5 in a row of the table**: the closure is built from the base modules with
-the shift of the row, and with every shift when the row is cored. -/
+/-- **Lemma X:11.5 in a row of the table**: the closure is built from shifts of the base
+modules with the shift of the row, and with every shift when the row is cored. -/
 theorem TubeClosure.series {base : ℤ → R.LeftModule → Prop} {s : ℤ} {cored : Bool}
-    (c : TubeClosure G base s cored) {n : ℤ} (hn : cored = true ∨ n ≤ s) :
-    Series base n c.term := by
+    (c : TubeClosure G T base s cored) {n : ℤ} (hn : cored = true ∨ n ≤ s) :
+    Series (ShiftedBase T base) n c.term := by
   have h := c.reduction.series c.simples c.width
-  rcases hn with hc | hn
-  · have h' := h.translate n fun m M hM => Series.base (hM.1 hc (m + n))
+  have hcored : cored = true → Series (ShiftedBase T base) n c.term := fun hc => by
+    have h' := h.translate (b' := ShiftedBase T base) n fun j M hM => by
+      obtain ⟨M₀, m, a, b, hm, hj, ht⟩ := hM
+      exact Series.base ⟨M₀, j + n - a - b, a, b, hm.1 hc _, by omega, ht⟩
     rwa [zero_add] at h'
-  · cases cored with
-    | true =>
-      have h' := h.translate n fun m M hM => Series.base (hM.1 rfl (m + n))
-      rwa [zero_add] at h'
-    | false =>
-      have h' := h.translate s fun m M hM => Series.base (hM.2 rfl)
+  rcases hn with hc | hn
+  · exact hcored hc
+  · by_cases hc : cored = true
+    · exact hcored hc
+    · have h' := h.translate (b' := ShiftedBase T base) s fun j M hM => by
+        obtain ⟨M₀, m, a, b, hm, hj, ht⟩ := hM
+        exact Series.base ⟨M₀, m + s, a, b, hm.2 (by simpa using hc), by omega, ht⟩
       rw [zero_add] at h'
       exact h'.mono hn
 
@@ -576,14 +634,14 @@ a base module with its shift (the switches at `A` and `B₀`, "The width-zero re
 apply"), or the closure on `Q` of a row of the table, at a level at most the shift of the
 row outside the tube unless the row is cored. -/
 def tableBase (base : ℤ → R.LeftModule → Prop) (s n : ℤ) (M : R.LeftModule) : Prop :=
-  base n M ∨ ∃ (r : Closures) (c : TubeClosure G base (s + r.outside) r.cored),
+  base n M ∨ ∃ (r : Closures) (c : TubeClosure G T base (s + r.outside) r.cored),
     c.term = M ∧ (r.cored = true ∨ n ≤ s + r.outside)
 
 /-- **The test for the pair of generators** (X 7448–7455), at level `s`: the map
 `f : M⟨2, -2⟩ → M'` of the four half twists, with its cone filtered by the last switch into
 the terms of `tableBase`. -/
 def PassTable (base : ℤ → R.LeftModule → Prop) (s : ℤ) (M M' : R.LeftModule) : Prop :=
-  ∃ f : (M.bishift 2 (-2)).Hom M', Series (tableBase G base s) (s - 1) (LeftModule.cone f)
+  ∃ f : (M.bishift 2 (-2)).Hom M', Series (tableBase G T base s) (s - 1) (LeftModule.cone f)
 
 variable {G T}
 
@@ -592,11 +650,11 @@ an exceptional core"** (X 7454–7455): the table gives the step of the kernel a
 closures on `Q` are reduced by Lemma X:11.5 (`TubeReduction.series`), which uses Proposition
 X:7.2(2) for the tube. -/
 theorem PassTable.passStep {base : ℤ → R.LeftModule → Prop} {s : ℤ} {M M' : R.LeftModule}
-    (P : PassTable G base s M M') : PassStep base s M M' := by
+    (P : PassTable G T base s M M') : PassStep (ShiftedBase T base) s M M' := by
   obtain ⟨f, hser⟩ := P
   refine ⟨f, hser.bind fun n M hM => ?_⟩
   rcases hM with hM | ⟨r, c, rfl, hn⟩
-  · exact .base hM
+  · exact .base (.of_base hM)
   · exact c.series hn
 
 variable (G T)
@@ -608,7 +666,7 @@ shift. Resolve the second pass while keeping `E` in place." -/
 def PassFamily (base : ℤ → R.LeftModule → Prop) (s : ℤ) (M : R.LeftModule) : Prop :=
   ∃ (X : Type) (test : X → R.LeftModule) (x₀ : X) (upper : ℤ), test x₀ = M ∧
     (∀ x, (barTensor T (test x)).CohHLE upper) ∧
-    ∀ x, ∃ x', PassTable G base s (test x) (test x')
+    ∀ x, ∃ x', PassTable G T base s (test x) (test x')
 
 variable {G T}
 
@@ -628,7 +686,8 @@ theorem PassFamily.cohGE {base : ℤ → R.LeftModule → Prop} {s : ℤ} {M : R
       intro x h q hn hN
       by_contra hne
       obtain ⟨x', hx'⟩ := step x
-      exact hx'.passStep.raise hb hne hn (ih x' (h + 2) (q - 2) (by omega) (by omega))
+      exact hx'.passStep.raise (ShiftedBase.cohGE hb) hne hn
+        (ih x' (h + 2) (q - 2) (by omega) (by omega))
   exact fun m hm => iSup_eq_bot.mpr fun h =>
     key ((upper - h).toNat + 1) x₀ h (m - h) (by omega) (by omega)
 
@@ -702,18 +761,12 @@ structure CrossingStep {P : DGCat k} {ι γ : Type} (L : ι → P.Obj) (stack : 
   gPos : γ
   /-- The positive stack `S` is `stack gPos μPos`. -/
   μPos : ι
-  /-- The map `g⟨d, -d⟩ → S` of Lemma X:11.4 (X 7556–7558), reflected. -/
-  proj : (P.Hom (stack gPos μPos) gShift).V
-  proj_closed : (P.Hom (stack gPos μPos) gShift).d proj = 0
-  proj_deg : proj ∈ (P.Hom (stack gPos μPos) gShift).deg 0 0
-  /-- The map `g⟨d, -d⟩ → S` is a monomorphism of the heart: "This is injective on bottom
-  perverse cohomology, so its cone has no negative perverse cohomology" (X 7059–7060). On
-  the classes of `δ = 0` of maps from each simple it is injective. When `g` is simple this
-  says that the class of the map is not zero
-  (`DGCat.SimpleFiltration.injective_of_cls_ne_zero`). -/
-  proj_injective : ∀ μ, ∀ ξ ∈ (P.Hom gShift (L μ)).Hδ 0,
-    (((P.yoneda (stack gPos μPos)).ofElement gShift proj proj_closed proj_deg).app
-      (L μ)).mapH ξ = 0 → ξ = 0
+  /-- The bottom quantum layer of `S` (Lemma X:11.4, X 6984–6996), of quantum shift `-d`,
+  with the inclusion of `g⟨d, -d⟩` in it (X 7058–7059). The map `g⟨d, -d⟩ → S` of the lemma
+  (X 7556–7558) is the composite `CrossingStep.proj`. It is a monomorphism of the heart:
+  "This is injective on bottom perverse cohomology, so its cone has no negative perverse
+  cohomology" (X 7059–7060), which is `DGCat.BottomLayer.proj_injective`. -/
+  bottom : BottomLayer L gShift (stack gPos μPos) (-d)
   /-- "The padded `g` contains the desired placement as an unshifted retract" (X 7570–7571):
   a nonzero tested bidegree of the lift `a` is a nonzero tested bidegree of the placement of
   `g`, with no shift. -/
@@ -763,8 +816,25 @@ structure CrossingStep {P : DGCat k} {ι γ : Type} (L : ι → P.Obj) (stack : 
 
 variable {G T}
 
+/-- The map `g⟨d, -d⟩ → S` of Lemma X:11.4 (X 7556–7558), reflected. -/
+abbrev CrossingStep.proj {P : DGCat k} {ι γ : Type} {L : ι → P.Obj} {stack : γ → ι → P.Obj}
+    {l target : G.Label} {a : l.Relift} {N : ℤ} (c : CrossingStep G T L stack l target a N) :
+    (P.Hom (stack c.gPos c.μPos) c.gShift).V := c.bottom.proj
+
+theorem CrossingStep.proj_closed {P : DGCat k} {ι γ : Type} {L : ι → P.Obj}
+    {stack : γ → ι → P.Obj} {l target : G.Label} {a : l.Relift} {N : ℤ}
+    (c : CrossingStep G T L stack l target a N) :
+    (P.Hom (stack c.gPos c.μPos) c.gShift).d c.proj = 0 := c.bottom.proj_closed
+
+theorem CrossingStep.proj_deg {P : DGCat k} {ι γ : Type} {L : ι → P.Obj}
+    {stack : γ → ι → P.Obj} {l target : G.Label} {a : l.Relift} {N : ℤ}
+    (c : CrossingStep G T L stack l target a N) :
+    c.proj ∈ (P.Hom (stack c.gPos c.μPos) c.gShift).deg 0 0 := c.bottom.proj_deg
+
 /-- **The perverse bound of Lemma X:11.4** (X 6983–6984) for the map `g⟨d, -d⟩ → S`: the
-positive stack is in the heart by Proposition X:7.3 and the map is a monomorphism. -/
+positive stack is in the heart by Proposition X:7.3 and the map is a monomorphism, because the
+bottom quantum layer injects on perverse cohomology (X 6997–7001,
+`DGCat.SimpleFiltration.layer_injective`). -/
 theorem CrossingStep.proj_cohGE {P : DGCat k} {ι γ : Type} {L : ι → P.Obj}
     {stack : γ → ι → P.Obj} (E : P.ExactStacking L stack) {l target : G.Label} {a : l.Relift}
     {N : ℤ} (c : CrossingStep G T L stack l target a N) (μ : ι) :
@@ -772,7 +842,8 @@ theorem CrossingStep.proj_cohGE {P : DGCat k} {ι γ : Type} {L : ι → P.Obj}
       c.proj_deg)).obj (L μ)).CohGE 0 := by
   obtain ⟨e, F⟩ := c.g_filtration
   refine SimpleFiltration.cone_ofElement_cohGE_of_injective E.simples c.proj c.proj_closed
-    c.proj_deg F (fun x hx => ?_) (E.stack_inHeart c.gPos c.μPos).to_simple c.proj_injective μ
+    c.proj_deg F (fun x hx => ?_) (E.stack_inHeart c.gPos c.μPos).to_simple
+    (c.bottom.proj_injective E.simples (E.stack_inHeart c.gPos c.μPos).to_simple) μ
   obtain ⟨ν, -, rfl⟩ := Multiset.mem_map.1 hx
   exact (add_neg_cancel c.d).ge
 
@@ -844,7 +915,7 @@ structure SupportInputs where
   modules `Hom(pt, -)⟨a, b⟩`, `a + b ≥ n` (`FreeRetract`, X 6919–6921); one that contains an
   exceptional core is acyclic. -/
   pass : ∀ l : G.Label, (G.nodeInt l).1 ≤ 2 → (G.nodeInt l).2 ≤ 2 → ∀ a : l.Relift,
-    ∃ a' : l.Relift, PassTable G (twoPassBase G T (FreeRetract pt)) 0 (G.test a.val)
+    ∃ a' : l.Relift, PassTable G T (twoPassBase G T (FreeRetract pt)) 0 (G.test a.val)
       (G.test a'.val)
   /-- The category of the four-holed page, reflected. -/
   page : DGCat k
@@ -878,8 +949,8 @@ def SupportInputs.intersectionSupport (I : SupportInputs G T) (hT : T.CohGE 0) {
   small l h1 h2 _ _ hs hn := by
     obtain ⟨a, ha⟩ := hs
     obtain ⟨a', ht⟩ := I.pass l h1 h2 a
-    exact ⟨a', ht.passStep.raise (twoPassBase.cohGE fun n M => FreeRetract.cohGE hT n M) ha
-      (by omega)⟩
+    exact ⟨a', ht.passStep.raise
+      (ShiftedBase.cohGE (twoPassBase.cohGE fun n M => FreeRetract.cohGE hT n M)) ha (by omega)⟩
   large l hl ih := ⟨I.target l hl, fun h q hs hn n => by
     obtain ⟨a, ha⟩ := hs
     have c := I.crossing l hl a (n - h)
