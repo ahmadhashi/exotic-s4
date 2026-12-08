@@ -387,7 +387,16 @@ filling.
    two starting triples), `Skein.band`, `Skein.cone` and the `Prop` `Skein.BandsPositive`.
    Proved cases: `x₁_mul_x₂_mem_cone`, `x₂_mul_x₁_mem_cone`, `sq_mem_cone`, and the first
    product that uses the cubic relation, `x₃_mul_x₃'_mem_cone`
-   (`ExoticS4/Paper/PageEstimate/FourHoledSkein.lean`). The general statement is not proved.
+   (`ExoticS4/Paper/PageEstimate/FourHoledSkein.lean`). In
+   `ExoticS4/Paper/PageEstimate/FourHoledSkeinFarey.lean`: the two moves of the recursion and
+   the flip preserve the relations (`FareyRel.stepL`, `stepR`, `flip`), so every Farey triple
+   satisfies them (`triple_fareyRel`); products of two curves meeting twice are positive in
+   both orders (`adjacent_mem_cone`), the products of `γ_v` with `γ_{2u+v}` and of `γ_u` with
+   `γ_{u+2v}`, curves meeting four times, are positive in both orders (`distTwo_mem_cone`,
+   `distTwo_mem_cone'`), and so is `γ_u S₂(γ_{u+v})` (`mul_band_two_mem_cone`). For the
+   weight-one pass at `μ = γ_{(1,1)}` this gives the five layers of `c_C ⊗ σ γ_{(1,1)}`:
+   `c_C γ_{(2,1)} = a² S₂(c_B) + a P₁ c_B + (Σ S₂(aᵢ) + z y p q + 2) + a⁻¹ P₃ γ_{(1,1)} +
+   a⁻² S₂(γ_{(1,1)})`. The general statement is not proved.
 3. Done: `PageTrace.TraceHeart` (composition factors, the two bendings and Lemma A as
    fields), `TraceHeart.support_det`, `support_halfTwist` (Theorem B), `four_dvd_of_node`,
    `not_homInto_node_of_lt_four`, `support_fullTwist` (Section 6), `support_unique`
