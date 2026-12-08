@@ -203,4 +203,151 @@ theorem exists_smooth_externalCollar (p : ℕ) (hp : Odd p) (n : ℤ)
   obtain ⟨W,hW,hu,c,hzero⟩ := exists_smooth_externalCollar_of_range p hp n f hs hr hO hc
   exact ⟨W,c,hW,hu,f,hzero,hr,hbase,hclass⟩
 
+private theorem signs_constant {X : Type} [TopologicalSpace X] {S : Set X} (hS : IsPreconnected S)
+    {g : X → ℝ} (hg : Continuous g) (hn : ∀ x ∈ S, g x ≠ 0) {x y : X} (hx : x ∈ S) (hy : y ∈ S) :
+    0 < g x ↔ 0 < g y := by
+  have one {a b : X} (ha : a ∈ S) (hb : b ∈ S) (hp : 0 < g a) : 0 < g b := by
+    by_contra! h
+    obtain ⟨z,hz,he⟩ := hS.intermediate_value hb ha hg.continuousOn ⟨h,hp.le⟩
+    exact hn z hz he
+  exact ⟨one hx hy,one hy hx⟩
+
+private theorem signs_on_cylinder (g : Circle × ℝ → ℝ) (hg : Continuous g) (ho : IsOpenMap g)
+    (hz : ∀ x, g x = 0 ↔ x.2 = 0) :
+    (∀ x, (0 < g x ↔ 0 < x.2)) ∨ (∀ x, (0 < g x ↔ x.2 < 0)) := by
+  have pos := isPreconnected_univ (α := Circle) |>.prod (isPreconnected_Ioi (a := (0:ℝ)))
+  have neg := isPreconnected_univ (α := Circle) |>.prod (isPreconnected_Iio (a := (0:ℝ)))
+  have hp (x : Circle × ℝ) (hx : 0 < x.2) : 0 < g x ↔ 0 < g (1,1) :=
+    signs_constant pos hg (fun v hv hh ↦ hv.2.ne' ((hz v).mp hh)) ⟨mem_univ _,hx⟩ ⟨mem_univ _,by norm_num⟩
+  have hn (x : Circle × ℝ) (hx : x.2 < 0) : 0 < g x ↔ 0 < g (1,-1) :=
+    signs_constant neg hg (fun v hv hh ↦ hv.2.ne ((hz v).mp hh)) ⟨mem_univ _,hx⟩ ⟨mem_univ _,by norm_num⟩
+  have hr : IsOpen (range g) := ho.isOpen_range
+  have h₀ : (0:ℝ) ∈ range g := ⟨(1,0),(hz _).mpr rfl⟩
+  obtain ⟨ε,hε,hball⟩ := Metric.mem_nhds_iff.mp (hr.mem_nhds h₀)
+  obtain ⟨x,hx⟩ := hball (a := ε/2) (by simp [abs_of_pos hε,half_lt_self hε])
+  obtain ⟨y,hy⟩ := hball (a := -(ε/2)) (by simp [abs_of_pos hε,half_lt_self hε])
+  by_cases ha : 0 < g (1,1)
+  · left
+    have hna : ¬ 0 < g (1,-1) := by
+      intro hb
+      rcases lt_trichotomy y.2 0 with h | h | h
+      · have := (hn y h).mpr hb; linarith
+      · have := (hz y).mpr h; linarith
+      · have := (hp y h).mpr ha; linarith
+    intro q
+    rcases lt_trichotomy q.2 0 with h | h | h
+    · exact iff_of_false (hna ∘ (hn q h).mp) h.not_gt
+    · rw [(hz q).mpr h,h]
+    · exact iff_of_true ((hp q h).mpr ha) h
+  · right
+    have hna : 0 < g (1,-1) := by
+      rcases lt_trichotomy x.2 0 with h | h | h
+      · exact (hn x h).mp (by linarith)
+      · have := (hz x).mpr h; linarith
+      · exact (ha ((hp x h).mp (by linarith))).elim
+    intro q
+    rcases lt_trichotomy q.2 0 with h | h | h
+    · exact iff_of_true ((hn q h).mpr hna) h
+    · rw [(hz q).mpr h,h]
+    · exact iff_of_false (ha ∘ (hp q h).mp) h.not_gt
+
+private def flipDepth : (Circle × ℝ) ≃ₘ⟮(𝓡 1).prod 𝓘(ℝ),(𝓡 1).prod 𝓘(ℝ)⟯ (Circle × ℝ) :=
+  (Diffeomorph.refl (𝓡 1) Circle ∞).prodCongr
+    (show ℝ ≃ₘ[ℝ] ℝ from { (Homeomorph.neg ℝ).toEquiv with
+                           contMDiff_toFun := contDiff_neg.contMDiff
+                           contMDiff_invFun := contDiff_neg.contMDiff })
+
+/-- In a smooth external collar the positive normal depth can be chosen to face the physical
+one-strand region and the negative depth the zero-strand region, without changing its zero section. -/
+theorem exists_smooth_externalCollar_with_sides_of_range (p : ℕ) (hp : Odd p) (n : ℤ)
+    (f : C(Circle,(𝓡∂ 3).boundary (Bar p hp))) (hs : IsSmoothEmbedding (𝓡 1) (𝓡 2) ∞ f)
+    (hr : range f = smoothCuffSet p hp n) {O : Set ((𝓡∂ 3).boundary (Bar p hp))}
+    (hO : IsOpen O) (hc : smoothCuffSet p hp n ⊆ O) :
+    ∃ (W : Opens ((𝓡∂ 3).boundary (Bar p hp)))
+      (c : (Circle × ℝ) ≃ₘ⟮(𝓡 1).prod 𝓘(ℝ),𝓡 2⟯ W),
+      (W : Set _) ⊆ O ∧ W ≤ roundedSlitSlab p hp n ∧ (∀ z, (c (z,0)).val = f z) ∧
+      ∀ z t, ((physicalAmbient p hp n 1).symm (physicalBoundary p hp (c (z,t)).val) ∈
+        strandRegion p hp n true ↔ 0 < t) ∧
+        ((physicalAmbient p hp n 1).symm (physicalBoundary p hp (c (z,t)).val) ∈
+        strandRegion p hp n false ↔ t < 0) := by
+  obtain ⟨W,hW,hU,c,hc₀⟩ := exists_smooth_externalCollar_of_range p hp n f hs hr hO hc
+  let b := roundedSlabChart p hp n
+  let k := Set.inclusion hU
+  let g (x : Circle × ℝ) := (b.symm (k (c x))).2
+  have hg : Continuous g := continuous_snd.comp (b.symm.continuous.comp (continuous_inclusion hU |>.comp c.continuous))
+  have ho : IsOpenMap g := isOpenMap_snd.comp (b.symm.isOpenMap.comp ((W.isOpen.isOpenMap_inclusion hU).comp c.toHomeomorph.isOpenMap))
+  have hzero (x : Circle × ℝ) : g x = 0 ↔ x.2 = 0 := by
+    have hb (q : roundedSlitSlab p hp n) : (b.symm q).2 = 0 ↔ q.val ∈ smoothCuffSet p hp n := by
+      rw [slab_zero_range]
+      constructor
+      · intro hh
+        refine ⟨(b.symm q).1,?_⟩
+        have hpair : ((b.symm q).1,0) = b.symm q := Prod.ext rfl hh.symm
+        exact congrArg Subtype.val ((congrArg b hpair).trans (b.apply_symm_apply _))
+      · rintro ⟨z,hz⟩
+        have he : b (z,0) = q := Subtype.ext hz
+        rw [←he,b.symm_apply_apply]
+    change (b.symm (k (c x))).2 = 0 ↔ _
+    rw [hb,←hr]
+    constructor
+    · rintro ⟨z,hz⟩
+      have hh : (z,0) = x := c.injective (Subtype.ext ((hc₀ z).trans hz))
+      exact (congrArg Prod.snd hh).symm
+    · intro h
+      exact ⟨x.1,(hc₀ x.1).symm.trans (congrArg (fun y ↦ (c y).val) (Prod.ext rfl h.symm))⟩
+  have hbanks (x : Circle × ℝ) :
+      ((boundaryTransport p hp n).symm (c x).val ∈ strandRegion p hp n true ↔ 0 < g x) ∧
+      ((boundaryTransport p hp n).symm (c x).val ∈ strandRegion p hp n false ↔ g x < 0) := by
+    obtain ⟨⟨z,t⟩,ht⟩ := b.surjective (k (c x))
+    have hgx : g x = t := by change (b.symm (k (c x))).2 = _; rw [←ht,b.symm_apply_apply]
+    have he : boundaryTransport p hp n (slitCollar p hp n (z,t)) = (c x).val := congrArg Subtype.val ht
+    rw [←he,(boundaryTransport p hp n).symm_apply_apply,hgx]
+    exact ⟨slitCollar_oneRegion p hp n z t,slitCollar_zeroRegion p hp n z t⟩
+  rcases signs_on_cylinder g hg ho hzero with h | h
+  · refine ⟨W,c,hW,hU,hc₀,fun z t ↦ ⟨(hbanks _).1.trans (h _),(hbanks _).2.trans ?_⟩⟩
+    have h₁ := h (z,t)
+    have h₂ := hzero (z,t)
+    change (0 < g (z,t) ↔ 0 < t) at h₁
+    change (g (z,t) = 0 ↔ t = 0) at h₂
+    grind
+  · refine ⟨W,flipDepth.trans c,hW,hU,(fun z ↦ ?_),fun z t ↦ ?_⟩
+    · change (c (z,-(0:ℝ))).val = f z
+      rw [neg_zero,hc₀]
+    · change ((boundaryTransport p hp n).symm (c (z,-t)).val ∈ _ ↔ _) ∧ _
+      refine ⟨(hbanks _).1.trans (by simpa using h (z,-t)),(hbanks _).2.trans ?_⟩
+      have h₁ := h (z,-t)
+      have h₂ := hzero (z,-t)
+      change (0 < g (z,-t) ↔ -t < 0) at h₁
+      change (g (z,-t) = 0 ↔ -t = 0) at h₂
+      change g (z,-t) < 0 ↔ t < 0
+      simp only [neg_lt_zero,neg_eq_zero] at h₁ h₂
+      grind
+
+open OneHoleContour
+open scoped commutatorElement
+
+/-- At the preferred winding, the smooth annulus can be chosen with its two named physical sides
+and its based central traversal equal to the drilled meridian-commutator word. -/
+theorem exists_smooth_externalCollar_preferred (p : ℕ) (hp : Odd p)
+    {O : Set ((𝓡∂ 3).boundary (Bar p hp))} (hO : IsOpen O)
+    (hc : smoothCuffSet p hp longitudeWinding ⊆ O) :
+    ∃ (W : Opens ((𝓡∂ 3).boundary (Bar p hp)))
+      (c : (Circle × ℝ) ≃ₘ⟮(𝓡 1).prod 𝓘(ℝ),𝓡 2⟯ W)
+      (q : Path (endPantsOnBoundary p hp 0 (Or.inl rfl) (loop upperCut))
+                (endPantsOnBoundary p hp 0 (Or.inl rfl) (loop upperCut))),
+      (W : Set _) ⊆ O ∧ W ≤ roundedSlitSlab p hp longitudeWinding ∧
+      (∀ t, (q t).val = physicalBar p hp (c (unitToCircle t,0)).val.val) ∧
+      (∀ z t, ((physicalAmbient p hp longitudeWinding 1).symm (physicalBoundary p hp (c (z,t)).val) ∈
+          strandRegion p hp longitudeWinding true ↔ 0 < t) ∧
+        ((physicalAmbient p hp longitudeWinding 1).symm (physicalBoundary p hp (c (z,t)).val) ∈
+          strandRegion p hp longitudeWinding false ↔ t < 0)) ∧
+      PathGroup.map (ContinuousMap.subtypeVal _) _
+        (PathGroup.conjPath (perimeterAccess p hp) (pathClass q)) =
+        ⁅endWord p hp 0 innerMeridianOne,
+          (pathClass (peripheralLoop p hp (closingLoop longitudeWinding)))⁻¹⁆ := by
+  obtain ⟨f,q,hs,hr,hq,hword⟩ := exists_smoothParam_preferred_commutator p hp
+  obtain ⟨W,c,hW,hu,hzero,hside⟩ := exists_smooth_externalCollar_with_sides_of_range
+    p hp longitudeWinding f hs hr hO hc
+  exact ⟨W,c,q,hW,hu,(fun t ↦ by rw [hzero,hq]),hside,hword⟩
+
 end ExoticS4.KnotBar.Satellite.MarkedSatellite.CornerRounding
