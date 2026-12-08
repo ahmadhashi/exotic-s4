@@ -811,6 +811,7 @@ import ExoticS4.Lib.Homological.Kunneth
 import ExoticS4.Lib.Homological.Quotient
 import ExoticS4.Lib.Homological.RelativeBound
 import ExoticS4.Lib.Homological.RootExtension
+import ExoticS4.Lib.Homological.SkeletalConvergence
 import ExoticS4.Lib.Homological.Subcomplex
 import ExoticS4.Lib.Homological.Survival
 import ExoticS4.Lib.Homological.TensorEndHomotopy
