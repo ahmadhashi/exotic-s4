@@ -633,6 +633,7 @@ import ExoticS4.Lib.Gluing.SweepAlgebra.GradedPassage
 import ExoticS4.Lib.Gluing.SweepAlgebra.LaurentSupport
 import ExoticS4.Lib.Gluing.SweepAlgebra.Localization
 import ExoticS4.Lib.Gluing.SweepAlgebra.MarkedCoefficients
+import ExoticS4.Lib.Gluing.SweepAlgebra.MixedDigon
 import ExoticS4.Lib.Gluing.SweepAlgebra.MixedProjector
 import ExoticS4.Lib.Gluing.SweepAlgebra.ParallelCurvature
 import ExoticS4.Lib.Gluing.SweepAlgebra.ParallelExchangeWord
