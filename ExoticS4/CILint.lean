@@ -2113,6 +2113,7 @@ import ExoticS4.Paper.NeutralSewing.SlotCharge
 import ExoticS4.Paper.NeutralSewing.SweepPlacement
 import ExoticS4.Paper.OneCoreNormalization
 import ExoticS4.Paper.Page
+import ExoticS4.Paper.PageChargeTorsion
 import ExoticS4.Paper.PageCuffCone
 import ExoticS4.Paper.PageDenominatorAction
 import ExoticS4.Paper.PageDenominatorArrow
