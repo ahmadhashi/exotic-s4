@@ -5,6 +5,7 @@ Route S K.9; F l.254–266, 562–576; X l.4115–4127.
 -/
 module
 
+public import ExoticS4.Lib.Homological.KoszulComplex
 public import ExoticS4.Lib.Strict.SimplicialGComplex
 
 /-!
@@ -54,15 +55,6 @@ theorem embed_quasiIso {A B : GComplex k} (r : DeformationRetract A B) : r.embed
     exact (Hom.mapH_congr (ψ := Hom.id B) r.project_include ξ).trans (Hom.mapH_id B ξ)
   exact ⟨Function.LeftInverse.injective hp, Function.RightInverse.surjective he⟩
 
-/-- The identity deformation retract. -/
-def id (A : GComplex k) : DeformationRetract A A where
-  project := Hom.id A
-  embed := Hom.id A
-  homotopy := 0
-  homotopy_deg _ := zero_mem _
-  project_include _ := rfl
-  contract x := by simp [Hom.id]
-
 /-- Composition of two deformation retracts. -/
 def comp {A B C : GComplex k} (r₂ : DeformationRetract B C) (r₁ : DeformationRetract A B) :
     DeformationRetract A C where
@@ -92,99 +84,6 @@ def comp {A B C : GComplex k} (r₂ : DeformationRetract B C) (r₁ : Deformatio
             (r₁.embed.f (r₁.project.f x) -
               r₁.embed.f (r₂.embed.f (r₂.project.f (r₁.project.f x)))) := by rw [h1, h2]
       _ = x - r₁.embed.f (r₂.embed.f (r₂.project.f (r₁.project.f x))) := by abel
-
-private theorem sgn_homotopy {A B : GComplex k} (r : DeformationRetract A B)
-    (x : A.V) : A.sgn (r.homotopy x) = -r.homotopy (A.sgn x) := by
-  suffices h : A.sgn ∘ₗ r.homotopy = -(r.homotopy ∘ₗ A.sgn) from LinearMap.congr_fun h x
-  refine A.hom_ext fun h q u hu => ?_
-  change A.sgn (r.homotopy u) = -r.homotopy (A.sgn u)
-  rw [A.sgn_deg (h - 1) q _ (r.homotopy_deg hu), A.sgn_deg h q u hu, map_zsmul,
-    negOnePow_pred_val, neg_smul]
-
-/-- Tensor product of two deformation retracts. -/
-def tensor {A₁ B₁ A₂ B₂ : GComplex k}
-    (r₁ : DeformationRetract A₁ B₁) (r₂ : DeformationRetract A₂ B₂) :
-    DeformationRetract (A₁.tensor A₂) (B₁.tensor B₂) where
-  project := r₁.project.tensorMap r₂.project
-  embed := r₁.embed.tensorMap r₂.embed
-  homotopy :=
-    TensorProduct.map r₁.homotopy LinearMap.id +
-      TensorProduct.map (r₁.embed.f ∘ₗ r₁.project.f ∘ₗ A₁.sgn) r₂.homotopy
-  homotopy_deg {h q z} hz := by
-    let H : A₁.V ⊗[k] A₂.V →ₗ[k] A₁.V ⊗[k] A₂.V :=
-      TensorProduct.map r₁.homotopy LinearMap.id +
-        TensorProduct.map (r₁.embed.f ∘ₗ r₁.project.f ∘ₗ A₁.sgn) r₂.homotopy
-    refine (tensorDeg_le A₁ A₂ (S := ((A₁.tensor A₂).deg (h - 1) q).comap H)
-      fun h₁ q₁ x y hx hy => ?_) hz
-    change H (x ⊗ₜ[k] y) ∈ (A₁.tensor A₂).deg (h - 1) q
-    dsimp only [H]
-    rw [LinearMap.add_apply, TensorProduct.map_tmul, TensorProduct.map_tmul,
-      LinearMap.id_apply, LinearMap.comp_apply, LinearMap.comp_apply]
-    refine add_mem
-      (tmul_mem_tensorDeg A₁ A₂ (r₁.homotopy_deg hx) hy (by omega) (by omega))
-      (tmul_mem_tensorDeg A₁ A₂
-        (r₁.embed.deg_le _ _ (r₁.project.deg_le _ _ (A₁.sgn_mem hx)))
-        (r₂.homotopy_deg hy) (by omega) (by omega))
-  project_include z := by
-    change ((r₁.project.tensorMap r₂.project).comp (r₁.embed.tensorMap r₂.embed)).f z = z
-    have hcomp : TensorProduct.map r₁.project.f r₂.project.f ∘ₗ
-        TensorProduct.map r₁.embed.f r₂.embed.f = LinearMap.id := by
-      rw [← TensorProduct.map_comp,
-        show r₁.project.f ∘ₗ r₁.embed.f = LinearMap.id from LinearMap.ext r₁.project_include,
-        show r₂.project.f ∘ₗ r₂.embed.f = LinearMap.id from LinearMap.ext r₂.project_include,
-        TensorProduct.map_id]
-    exact LinearMap.congr_fun hcomp z
-  contract z := by
-    let H : A₁.V ⊗[k] A₂.V →ₗ[k] A₁.V ⊗[k] A₂.V :=
-      TensorProduct.map r₁.homotopy LinearMap.id +
-        TensorProduct.map (r₁.embed.f ∘ₗ r₁.project.f ∘ₗ A₁.sgn) r₂.homotopy
-    let D : A₁.V ⊗[k] A₂.V →ₗ[k] A₁.V ⊗[k] A₂.V :=
-      TensorProduct.map A₁.d LinearMap.id + TensorProduct.map A₁.sgn A₂.d
-    let L : A₁.V ⊗[k] A₂.V →ₗ[k] A₁.V ⊗[k] A₂.V := D ∘ₗ H + H ∘ₗ D
-    let R : A₁.V ⊗[k] A₂.V →ₗ[k] A₁.V ⊗[k] A₂.V :=
-      LinearMap.id - TensorProduct.map r₁.embed.f r₂.embed.f ∘ₗ
-        TensorProduct.map r₁.project.f r₂.project.f
-    suffices heq : L = R from LinearMap.congr_fun heq z
-    refine TensorProduct.ext' fun x y => ?_
-    let ep : A₁.V →ₗ[k] A₁.V := r₁.embed.f ∘ₗ r₁.project.f
-    have hdx : A₁.d (ep (A₁.sgn x)) = -ep (A₁.sgn (A₁.d x)) := by
-      change A₁.d (r₁.embed.f (r₁.project.f (A₁.sgn x))) =
-        -r₁.embed.f (r₁.project.f (A₁.sgn (A₁.d x)))
-      rw [← r₁.embed.comm_apply, ← r₁.project.comm_apply, A₁.d_sgn, map_neg, map_neg]
-    have hsx : A₁.sgn (ep (A₁.sgn x)) = ep x := by
-      change A₁.sgn (r₁.embed.f (r₁.project.f (A₁.sgn x))) = r₁.embed.f (r₁.project.f x)
-      rw [← r₁.embed.sgn_apply, ← r₁.project.sgn_apply,
-        show A₁.sgn (A₁.sgn x) = x from LinearMap.congr_fun A₁.sgn_comp_sgn x]
-    have hss : ep (A₁.sgn (A₁.sgn x)) = ep x :=
-      congrArg ep (LinearMap.congr_fun A₁.sgn_comp_sgn x)
-    have hH : ∀ (u : A₁.V) (v : A₂.V),
-        H (u ⊗ₜ[k] v) = r₁.homotopy u ⊗ₜ[k] v + ep (A₁.sgn u) ⊗ₜ[k] r₂.homotopy v := by
-      intro u v
-      dsimp only [H, ep]
-      rw [LinearMap.add_apply, TensorProduct.map_tmul, TensorProduct.map_tmul,
-        LinearMap.id_apply, LinearMap.comp_apply, LinearMap.comp_apply, LinearMap.comp_apply]
-    have hD : ∀ (u : A₁.V) (v : A₂.V),
-        D (u ⊗ₜ[k] v) = A₁.d u ⊗ₜ[k] v + A₁.sgn u ⊗ₜ[k] A₂.d v := by
-      intro u v
-      dsimp only [D]
-      rw [LinearMap.add_apply, TensorProduct.map_tmul, TensorProduct.map_tmul, LinearMap.id_apply]
-    have hL : L (x ⊗ₜ[k] y) =
-        ((A₁.d (r₁.homotopy x) + r₁.homotopy (A₁.d x)) ⊗ₜ[k] y) +
-          (ep x ⊗ₜ[k] (A₂.d (r₂.homotopy y) + r₂.homotopy (A₂.d y))) := by
-      change D (H (x ⊗ₜ[k] y)) + H (D (x ⊗ₜ[k] y)) = _
-      rw [hH x y, hD x y, map_add, map_add, hD, hD, hH, hH, sgn_homotopy, hdx, hsx, hss,
-        TensorProduct.neg_tmul, TensorProduct.neg_tmul,
-        TensorProduct.add_tmul, TensorProduct.tmul_add]
-      abel
-    have hR : R (x ⊗ₜ[k] y) =
-        x ⊗ₜ[k] y - ep x ⊗ₜ[k] r₂.embed.f (r₂.project.f y) := by
-      dsimp only [R, ep]
-      rw [LinearMap.sub_apply, LinearMap.id_apply, LinearMap.comp_apply,
-        TensorProduct.map_tmul, TensorProduct.map_tmul, LinearMap.comp_apply]
-    rw [hL, hR, r₁.contract x, r₂.contract y, TensorProduct.sub_tmul, TensorProduct.tmul_sub]
-    dsimp only [ep]
-    rw [LinearMap.comp_apply]
-    abel
 
 /-- A list of pairwise deformation retracts. -/
 inductive RetractList : List (GComplex k) → List (GComplex k) → Type 1
