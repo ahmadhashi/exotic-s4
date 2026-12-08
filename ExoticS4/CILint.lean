@@ -641,6 +641,7 @@ import ExoticS4.Lib.Gluing.SweepAlgebra.TraceRealization
 import ExoticS4.Lib.Gluing.SweepAlgebra.VertexRealization
 import ExoticS4.Lib.Gluing.SweepAlgebra.WeightChange
 import ExoticS4.Lib.Gluing.SweepAlgebra.Width
+import ExoticS4.Lib.Gluing.SweepAlgebra.WidthRegularization
 import ExoticS4.Lib.Gluing.SweepBankExchanges
 import ExoticS4.Lib.Gluing.SweepBankRecut
 import ExoticS4.Lib.Gluing.SweepBarAction
