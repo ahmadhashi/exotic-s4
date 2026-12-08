@@ -627,7 +627,9 @@ import ExoticS4.Lib.Gluing.Sweep
 import ExoticS4.Lib.Gluing.SweepAlgebra.CapCompression
 import ExoticS4.Lib.Gluing.SweepAlgebra.Character
 import ExoticS4.Lib.Gluing.SweepAlgebra.CoalescedBead
+import ExoticS4.Lib.Gluing.SweepAlgebra.CollisionCompletion
 import ExoticS4.Lib.Gluing.SweepAlgebra.CollisionFiltration
+import ExoticS4.Lib.Gluing.SweepAlgebra.CollisionReduction
 import ExoticS4.Lib.Gluing.SweepAlgebra.Crossing
 import ExoticS4.Lib.Gluing.SweepAlgebra.CyclicSweepTrace
 import ExoticS4.Lib.Gluing.SweepAlgebra.FiniteCharacter
