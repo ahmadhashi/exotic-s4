@@ -1359,6 +1359,7 @@ import ExoticS4.Lib.Strict.TwistedTracePlacement
 import ExoticS4.Lib.Strict.Unipotent
 import ExoticS4.Lib.Strict.VerdierEndComparison
 import ExoticS4.Lib.Strict.VerdierSourceDenominators
+import ExoticS4.Lib.Topology.BallInputSections
 import ExoticS4.Lib.Topology.CriticalValueCrossings
 import ExoticS4.Lib.Topology.CurveRounding
 import ExoticS4.Lib.Topology.LinearInputSections
