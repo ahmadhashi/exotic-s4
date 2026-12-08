@@ -1424,6 +1424,7 @@ import ExoticS4.Paper.Characters.ActiveLinkFamily
 import ExoticS4.Paper.Characters.AffineRigidity
 import ExoticS4.Paper.Characters.BombieriAuxiliary
 import ExoticS4.Paper.Characters.BombieriDescent
+import ExoticS4.Paper.Characters.BombieriLowerBound
 import ExoticS4.Paper.Characters.BombieriTwists
 import ExoticS4.Paper.Characters.Companion
 import ExoticS4.Paper.Characters.CompanionCharacter
