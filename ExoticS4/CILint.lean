@@ -600,6 +600,7 @@ import ExoticS4.Lib.Gluing.ReturningCollar
 import ExoticS4.Lib.Gluing.RotatedDiskAssembly
 import ExoticS4.Lib.Gluing.SignedDiskReduction
 import ExoticS4.Lib.Gluing.SignedLayerSupport
+import ExoticS4.Lib.Gluing.SmallDiskMovies
 import ExoticS4.Lib.Gluing.SupportedReconnection
 import ExoticS4.Lib.Gluing.Sweep
 import ExoticS4.Lib.Gluing.SweepAlgebra.Character
