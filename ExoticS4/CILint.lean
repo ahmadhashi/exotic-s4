@@ -27,6 +27,7 @@ import ExoticS4.Lib.Algebra.Toolkit
 import ExoticS4.Lib.Algebra.Trace
 import ExoticS4.Lib.Algebra.ValuationScale
 import ExoticS4.Lib.Annular.ArcChains
+import ExoticS4.Lib.Annular.ArcTrace
 import ExoticS4.Lib.Annular.BandMateComparison
 import ExoticS4.Lib.Annular.BandMateHomotopy
 import ExoticS4.Lib.Annular.BlownUpShell
@@ -40,6 +41,7 @@ import ExoticS4.Lib.Annular.ConeBankFaces
 import ExoticS4.Lib.Annular.ConeFillingEvaluation
 import ExoticS4.Lib.Annular.CrossingCone
 import ExoticS4.Lib.Annular.CuffTranslation
+import ExoticS4.Lib.Annular.CurvedBeadMatrix
 import ExoticS4.Lib.Annular.CutCoherence
 import ExoticS4.Lib.Annular.CutFiber
 import ExoticS4.Lib.Annular.CutRadii
@@ -118,6 +120,7 @@ import ExoticS4.Lib.Annular.MeridionalRefinement
 import ExoticS4.Lib.Annular.MeridionalSlabs
 import ExoticS4.Lib.Annular.MeridionalSubdivision
 import ExoticS4.Lib.Annular.MeridionalWordPlacement
+import ExoticS4.Lib.Annular.MixedDefectTrace
 import ExoticS4.Lib.Annular.MovingApertureAction
 import ExoticS4.Lib.Annular.MovingApertureFamilies
 import ExoticS4.Lib.Annular.MovingPolarAttachment
