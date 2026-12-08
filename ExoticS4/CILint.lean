@@ -1299,9 +1299,11 @@ import ExoticS4.Lib.Strict.DGHull
 import ExoticS4.Lib.Strict.DGHullCone
 import ExoticS4.Lib.Strict.DGHullExact
 import ExoticS4.Lib.Strict.DGHullInf
+import ExoticS4.Lib.Strict.DGHullRigidity
 import ExoticS4.Lib.Strict.DGHullShift
 import ExoticS4.Lib.Strict.DGShift
 import ExoticS4.Lib.Strict.DGTower
+import ExoticS4.Lib.Strict.DGTowerMap
 import ExoticS4.Lib.Strict.DotAlgebra
 import ExoticS4.Lib.Strict.Generators
 import ExoticS4.Lib.Strict.GeneratorsCohomology
