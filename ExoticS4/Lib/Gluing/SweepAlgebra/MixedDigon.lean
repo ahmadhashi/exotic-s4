@@ -6,6 +6,7 @@ public import ExoticS4.Lib.Gluing.SweepAlgebra.ParallelPassage
 public import ExoticS4.Lib.Gluing.SweepAlgebra.SignedBend
 public import ExoticS4.Lib.Gl2.Tangle.CxCone
 public import ExoticS4.Lib.Gl2.Tangle.Movie.Recut
+public import ExoticS4.Lib.Gl2.Tangle.Movie.ZeroHom
 
 /-!
 # Algebraic mixed-diagram digon projectors, triangle splittings, and red-move compatibilities
@@ -893,12 +894,6 @@ open CategoryTheory CategoryTheory.Limits
 section DirectSumAndCones
 
 variable {A : Type*} [Category.{0} A] [Preadditive A]
-
-/-- The zero chain map between two finite complexes. -/
-def zeroMap (K L : Cx A) : K ⟶ L where
-  f := 0
-  deg := IsHomog.zero
-  comm := by rw [comp_zero, zero_comp]
 
 /-- Sum of two chain maps. -/
 def addMap {K L : Cx A} (φ ψ : K ⟶ L) : K ⟶ L where
