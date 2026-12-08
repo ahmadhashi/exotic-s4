@@ -2140,6 +2140,7 @@ import ExoticS4.Paper.PageEstimate.TestedShift
 import ExoticS4.Paper.PageEstimate.TraceSupport
 import ExoticS4.Paper.PageEstimate.TranslatedBar
 import ExoticS4.Paper.PageEstimate.UnitClassCube
+import ExoticS4.Paper.PageEstimate.UpperSeries
 import ExoticS4.Paper.PageEstimate.UpperTruncation
 import ExoticS4.Paper.PagePlacedEndActions
 import ExoticS4.Paper.PageQuotientComparison
