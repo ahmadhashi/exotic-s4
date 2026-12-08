@@ -640,6 +640,7 @@ import ExoticS4.Lib.Gluing.SweepAlgebra.PolynomialComparison
 import ExoticS4.Lib.Gluing.SweepAlgebra.PrimaryJets
 import ExoticS4.Lib.Gluing.SweepAlgebra.SheetTranslation
 import ExoticS4.Lib.Gluing.SweepAlgebra.SignedBend
+import ExoticS4.Lib.Gluing.SweepAlgebra.SquareRootDescent
 import ExoticS4.Lib.Gluing.SweepAlgebra.Trace
 import ExoticS4.Lib.Gluing.SweepAlgebra.TracePoint
 import ExoticS4.Lib.Gluing.SweepAlgebra.TraceQuotient
