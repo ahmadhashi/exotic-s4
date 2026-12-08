@@ -293,6 +293,7 @@ import ExoticS4.Lib.ArcGroup.Unipotent.WeilTangent
 import ExoticS4.Lib.ArcGroup.WeightInverse
 import ExoticS4.Lib.Gl2.Arc
 import ExoticS4.Lib.Gl2.Basis
+import ExoticS4.Lib.Gl2.BrundanStroppel.AllArityBound
 import ExoticS4.Lib.Gl2.BrundanStroppel.CanonicalCups
 import ExoticS4.Lib.Gl2.BrundanStroppel.ClosedDiagrams
 import ExoticS4.Lib.Gl2.BrundanStroppel.ClosureCups
@@ -300,6 +301,7 @@ import ExoticS4.Lib.Gl2.BrundanStroppel.ClosureProduct
 import ExoticS4.Lib.Gl2.BrundanStroppel.ClosureTriangular
 import ExoticS4.Lib.Gl2.BrundanStroppel.ClosureWeights
 import ExoticS4.Lib.Gl2.BrundanStroppel.CornerBasis
+import ExoticS4.Lib.Gl2.BrundanStroppel.CornerEmbedding
 import ExoticS4.Lib.Gl2.BrundanStroppel.CupWeights
 import ExoticS4.Lib.Gl2.BrundanStroppel.DiagonalProduct
 import ExoticS4.Lib.Gl2.BrundanStroppel.Diagrams
