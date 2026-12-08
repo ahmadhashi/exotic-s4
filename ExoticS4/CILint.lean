@@ -206,6 +206,7 @@ import ExoticS4.Lib.ArcGroup.JetDensity
 import ExoticS4.Lib.ArcGroup.JetFaithfulFlatness
 import ExoticS4.Lib.ArcGroup.JetNormalGeneration
 import ExoticS4.Lib.ArcGroup.Jg
+import ExoticS4.Lib.ArcGroup.KernelTriviality
 import ExoticS4.Lib.ArcGroup.Laplacian
 import ExoticS4.Lib.ArcGroup.LaplacianOperators
 import ExoticS4.Lib.ArcGroup.ProjectiveQuotientJets
