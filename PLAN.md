@@ -649,6 +649,7 @@ Shared task 1 transport between exterior charts into the independent annular Hom
 | F.SA | Independent algebra of F.14-F.24 | `RankTwoTrace.det_mul`, `.paired_mul_det`, `Crossing.passage_intertwines`, `PoleSeries.leading_mul_unit_mod`, `bijective_smul_of_unit_mod`, `LengthFiltration.locallyNilpotent`, `isUnit_unit_sub`, `traceAlgebra_isIntegral` | `Lib/Gluing/SweepAlgebra/` | D+T | M | Mathlib | done | PR #96; no sorry; geometric sweep construction, smoothing cones, bar comparisons, pseudocharacter realization and categorical localization remain inputs; precise obligations in directory README |
 | F.26 | F:6.1-F:6.9 F l.3562-4267 | none | | | L-XL | | todo | not needed for the headline |
 | F.26b | width-zero Laurent factor of a loop surgery, F l.3600-3604, 4063-4086 | new | `Paper/LoopSurgery/` | T | M | | in-progress (karimrvm) | not needed for the headline. For an integral matrix with nonzero determinant, the group algebra of `ℤ^r` tensored with the augmentation along `Aᵀ` is the group algebra of `ℤ^r/Aᵀℤ^r`, of dimension `|det A|`. |
+| F.26a | passages and reduction to the matrix, F l.≈4015-4045 | new | `Paper/LoopSurgery/Passages.lean` | T | S-M | | in-progress (karimrvm) | not needed for the headline. The maps `u : G^r → G^n`, `u(y)_a = y_{i(a)}`, and `f : G^n → G^r`, `f(x)_j = Σ_{j(a)=j} ε_a x_a`, satisfy `f ∘ u = A`; with no zero row `f` splits and `G^n ≃ G^r × ker f`, `ker f ≃ G^{n−r}`, naturally in `G`. |
 
 ### Part I (X Sections 2-3)
 
