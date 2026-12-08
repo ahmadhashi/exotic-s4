@@ -191,6 +191,7 @@ import ExoticS4.Lib.Annular.WindingGraph
 import ExoticS4.Lib.Annular.WindingQuotient
 import ExoticS4.Lib.Annular.WireAssembly
 import ExoticS4.Lib.Annular.WirePoint
+import ExoticS4.Lib.ArcGroup.ArcLinearization
 import ExoticS4.Lib.ArcGroup.ArcPresentation
 import ExoticS4.Lib.ArcGroup.ArcTranslation
 import ExoticS4.Lib.ArcGroup.Basic
@@ -768,6 +769,7 @@ import ExoticS4.Lib.Homological.Hochschild.UnreducedUnits
 import ExoticS4.Lib.Homological.Hochschild.Words
 import ExoticS4.Lib.Homological.HomologicalGrading
 import ExoticS4.Lib.Homological.Koszul
+import ExoticS4.Lib.Homological.KoszulComplex
 import ExoticS4.Lib.Homological.Kunneth
 import ExoticS4.Lib.Homological.Quotient
 import ExoticS4.Lib.Homological.RelativeBound
@@ -1565,6 +1567,8 @@ import ExoticS4.Paper.Handles.CuffMarkedConstantJet
 import ExoticS4.Paper.Handles.CuffMarking
 import ExoticS4.Paper.Handles.JetTelescope
 import ExoticS4.Paper.Handles.MarkedDisk
+import ExoticS4.Paper.Handles.MatchedArcEquiv
+import ExoticS4.Paper.Handles.MatchedArcKoszul
 import ExoticS4.Paper.Handles.MatchedArcs
 import ExoticS4.Paper.Handles.MatchedCableScalars
 import ExoticS4.Paper.Handles.MatchedJacobian
