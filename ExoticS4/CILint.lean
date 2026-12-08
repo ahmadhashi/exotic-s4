@@ -622,6 +622,7 @@ import ExoticS4.Lib.Gluing.SweepAlgebra.Character
 import ExoticS4.Lib.Gluing.SweepAlgebra.CoalescedBead
 import ExoticS4.Lib.Gluing.SweepAlgebra.CollisionFiltration
 import ExoticS4.Lib.Gluing.SweepAlgebra.Crossing
+import ExoticS4.Lib.Gluing.SweepAlgebra.CyclicSweepTrace
 import ExoticS4.Lib.Gluing.SweepAlgebra.FiniteCharacter
 import ExoticS4.Lib.Gluing.SweepAlgebra.FractionActions
 import ExoticS4.Lib.Gluing.SweepAlgebra.GradedPassage
