@@ -7,6 +7,7 @@ import ExoticS4.Certificate.Main
 import ExoticS4.Certificate.Quartic
 import ExoticS4.External.DiffTop
 import ExoticS4.External.DiffTopBlowup
+import ExoticS4.External.DiffTopCornerIsotopy
 import ExoticS4.External.DiffTopCurveCollar
 import ExoticS4.External.DiffTopCurveRounding
 import ExoticS4.External.DiffTopSurfaceCapping
