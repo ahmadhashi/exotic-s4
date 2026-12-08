@@ -1372,6 +1372,8 @@ import ExoticS4.Lib.Strict.VerdierEndComparison
 import ExoticS4.Lib.Strict.VerdierSourceDenominators
 import ExoticS4.Lib.Topology.BallInputSections
 import ExoticS4.Lib.Topology.CriticalValueCrossings
+import ExoticS4.Lib.Topology.CurveCollar
+import ExoticS4.Lib.Topology.CurveCollarSetup
 import ExoticS4.Lib.Topology.CurveRounding
 import ExoticS4.Lib.Topology.LinearInputSections
 import ExoticS4.Lib.Topology.Manifold4
