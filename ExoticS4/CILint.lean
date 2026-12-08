@@ -614,6 +614,7 @@ import ExoticS4.Lib.Gluing.SignedLayerSupport
 import ExoticS4.Lib.Gluing.SmallDiskMovies
 import ExoticS4.Lib.Gluing.SupportedReconnection
 import ExoticS4.Lib.Gluing.Sweep
+import ExoticS4.Lib.Gluing.SweepAlgebra.CapCompression
 import ExoticS4.Lib.Gluing.SweepAlgebra.Character
 import ExoticS4.Lib.Gluing.SweepAlgebra.CoalescedBead
 import ExoticS4.Lib.Gluing.SweepAlgebra.CollisionFiltration
