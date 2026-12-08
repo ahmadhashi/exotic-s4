@@ -10,6 +10,7 @@ public import TauCeti.Geometry.Manifold.Morse.Basic
 public import TauCeti.Geometry.Manifold.TubularNeighborhood.Existence
 public import TauCeti.Topology.Homotopy.HomotopyGroup.WeakHomotopyEquivalence
 
+import ExoticS4.Lib.Topology.LinearInputSections
 import ExoticS4.Lib.Topology.NeatCollar
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 
@@ -54,6 +55,7 @@ theorem hasSupportedBallSections_interior (hU : (U : Set N) ⊆ I.interior N) :
     HasSupportedBallSections (n + 1) U disc ambient := by
   sorry
 
+omit [SecondCountableTopology N] in
 /-- Supported local isotopy sections for the full oriented first jets at distinct
 interior points. Cerf, *Topologie de certains espaces de plongements* (1961),
 II §3.4.3, Théorème 6′, on the finite set of centres. Equivalently, move the
@@ -64,8 +66,8 @@ interior neighbourhoods for the common support.
 Consumers are `Annular.HasSupportedLinearSections` and the moving direction-sphere
 model in S3-04e/f (F 387–398). -/
 theorem hasSupportedLinearSections_interior (hU : (U : Set N) ⊆ I.interior N) :
-    HasSupportedLinearSections (n + 1) U coordinates ambient := by
-  sorry
+    HasSupportedLinearSections (n + 1) U coordinates ambient :=
+  hasSupportedLinearSections_of_subset_interior hU
 
 /-- The centre and first derivative of disjoint oriented closed 3-balls give a
 weak homotopy equivalence with the ordered oriented frame configurations in

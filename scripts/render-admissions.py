@@ -349,9 +349,9 @@ def render(inventory, open_prs, revision, date):
     for decl, paper, reference, consumer, status in (
         ("`hasSupportedBallSections_interior`", "F 315–324, 385–398",
          "Cerf (1961), II §2.2.1, Théorème 5", "S3-04e/f positive exterior", "standard, to be discharged"),
-        ("`hasSupportedLinearSections_interior`", "F 387–398",
+        ("[`hasSupportedLinearSections_interior`](../ExoticS4/External/DiffTop.lean)", "F 387–398",
          "Cerf (1961), II §3.4.3, Théorème 6′", "S3-04e/f direction-sphere model",
-         "standard, to be discharged"),
+         "proved"),
         ("`isWeakHomotopyEquivalence_positiveInputJet`", "F 385–398",
          "Cerf (1961), II §5.1.5, Proposition 8 and corollary, and Lucas, Lemma 2.4", "S3-04d/f base comparison", "standard, to be discharged"),
         ("[`exists_neatSurfaceCollars`](../ExoticS4/External/DiffTop.lean)", "F 589–598, 1294–1306",
