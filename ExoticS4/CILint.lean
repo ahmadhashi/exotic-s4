@@ -1384,6 +1384,8 @@ import ExoticS4.Lib.Strict.RelativeFubiniExterior
 import ExoticS4.Lib.Strict.RelativeFubiniNaturality
 import ExoticS4.Lib.Strict.RelativeUnit
 import ExoticS4.Lib.Strict.SeamSymmetry
+import ExoticS4.Lib.Strict.SimplexHom
+import ExoticS4.Lib.Strict.SimplicialGComplex
 import ExoticS4.Lib.Strict.SlideEndCoherence
 import ExoticS4.Lib.Strict.SlideMarkedPrefix
 import ExoticS4.Lib.Strict.SlideMoviePrefix
@@ -1394,6 +1396,7 @@ import ExoticS4.Lib.Strict.TorusBandBarAcceptance
 import ExoticS4.Lib.Strict.TorusBandObstruction
 import ExoticS4.Lib.Strict.Totalization
 import ExoticS4.Lib.Strict.TowerCohomology
+import ExoticS4.Lib.Strict.TraceAlexanderWhitney
 import ExoticS4.Lib.Strict.TraceBoundary
 import ExoticS4.Lib.Strict.TraceCategory
 import ExoticS4.Lib.Strict.TraceCategoryUnit
