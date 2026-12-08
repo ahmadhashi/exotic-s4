@@ -1362,6 +1362,7 @@ import ExoticS4.Lib.Topology.CurveRounding
 import ExoticS4.Lib.Topology.LinearInputSections
 import ExoticS4.Lib.Topology.Manifold4
 import ExoticS4.Lib.Topology.NeatCollar
+import ExoticS4.Lib.Topology.NeatTube
 import ExoticS4.Lib.Topology.PolarCoordinates
 import ExoticS4.Lib.Topology.SurfaceCap
 import ExoticS4.Lib.Topology.TangentMap

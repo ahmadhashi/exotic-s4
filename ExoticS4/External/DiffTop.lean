@@ -12,6 +12,7 @@ public import TauCeti.Topology.Homotopy.HomotopyGroup.WeakHomotopyEquivalence
 
 import ExoticS4.Lib.Topology.LinearInputSections
 import ExoticS4.Lib.Topology.NeatCollar
+import ExoticS4.Lib.Topology.NeatTube
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 
 /-!
@@ -162,8 +163,8 @@ theorem exists_neatSurfaceTube (e : SmoothEmbedding (𝓡∂ 2) (𝓡∂ 4) ∞ 
         (x, 0)) →
       ∃ (O : TopologicalSpace.Opens W)
         (Φ : (S × E₂) ≃ₘ⟮(𝓡∂ 2).prod 𝓘(ℝ, E₂), (𝓡∂ 4)⟯ O),
-        ∀ x, (Φ (x, 0) : W) = e x := by
-  sorry
+        ∀ x, (Φ (x, 0) : W) = e x :=
+  ExoticS4.NeatTube.exists_neatSurfaceTube_aux e he.1
 
 end NeatSurface
 
