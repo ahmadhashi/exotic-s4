@@ -1719,6 +1719,7 @@ import ExoticS4.Paper.Heart.ThroughStateCube
 import ExoticS4.Paper.Heart.UnitClassZigzag
 import ExoticS4.Paper.LoopSurgery.HopfPower
 import ExoticS4.Paper.LoopSurgery.LaurentFactor
+import ExoticS4.Paper.LoopSurgery.SphereTubing
 import ExoticS4.Paper.Manifold.AEndBlockCharts
 import ExoticS4.Paper.Manifold.AEndChart
 import ExoticS4.Paper.Manifold.AEndDiskTransport
