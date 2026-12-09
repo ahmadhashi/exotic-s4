@@ -1770,6 +1770,7 @@ import ExoticS4.Paper.Heart.Statement
 import ExoticS4.Paper.Heart.ThroughState
 import ExoticS4.Paper.Heart.ThroughStateCube
 import ExoticS4.Paper.Heart.UnitClassZigzag
+import ExoticS4.Paper.LoopSurgery.HomotopySphereAlgebra
 import ExoticS4.Paper.LoopSurgery.HopfPower
 import ExoticS4.Paper.LoopSurgery.LaurentFactor
 import ExoticS4.Paper.LoopSurgery.SphereTubing
