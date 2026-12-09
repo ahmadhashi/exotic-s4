@@ -48,6 +48,7 @@ import ExoticS4.Lib.Annular.BandMateHomotopy
 import ExoticS4.Lib.Annular.BlownUpShell
 import ExoticS4.Lib.Annular.BlowupTransition
 import ExoticS4.Lib.Annular.BoundedHeartRealization
+import ExoticS4.Lib.Annular.BoundedRealizationComparison
 import ExoticS4.Lib.Annular.CharacterShiftReading
 import ExoticS4.Lib.Annular.CocenterFlip
 import ExoticS4.Lib.Annular.CocenterPower
