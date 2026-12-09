@@ -1782,6 +1782,7 @@ import ExoticS4.Paper.Heart.PageInputs
 import ExoticS4.Paper.Heart.PerverseSorting
 import ExoticS4.Paper.Heart.Placement
 import ExoticS4.Paper.Heart.QuantumLayer
+import ExoticS4.Paper.Heart.QuantumSorting
 import ExoticS4.Paper.Heart.StagedFiltration
 import ExoticS4.Paper.Heart.Statement
 import ExoticS4.Paper.Heart.ThroughState
