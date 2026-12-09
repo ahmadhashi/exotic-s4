@@ -1803,6 +1803,7 @@ import ExoticS4.Paper.LoopSurgery.HomotopySphereAlgebra
 import ExoticS4.Paper.LoopSurgery.HopfConilpotent
 import ExoticS4.Paper.LoopSurgery.HopfPower
 import ExoticS4.Paper.LoopSurgery.LaurentFactor
+import ExoticS4.Paper.LoopSurgery.MeridianTor
 import ExoticS4.Paper.LoopSurgery.Passages
 import ExoticS4.Paper.LoopSurgery.SmithChanges
 import ExoticS4.Paper.LoopSurgery.SphereTubing
