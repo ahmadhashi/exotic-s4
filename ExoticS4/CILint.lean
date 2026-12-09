@@ -26,6 +26,7 @@ import ExoticS4.Lib.Algebra.LocalizedSupport
 import ExoticS4.Lib.Algebra.MultiSquareRootExtension
 import ExoticS4.Lib.Algebra.PeripheralTrace
 import ExoticS4.Lib.Algebra.PoleRescaling
+import ExoticS4.Lib.Algebra.ProfileBaseChange
 import ExoticS4.Lib.Algebra.QuadraticSeparability
 import ExoticS4.Lib.Algebra.ReciprocalPoint
 import ExoticS4.Lib.Algebra.ReducibleMetabelian
