@@ -2432,6 +2432,7 @@ import ExoticS4.Paper.SkeinWidth.RematchingCount
 import ExoticS4.Paper.Survival.PairedComparison
 import ExoticS4.Paper.Survival.ProductCap
 import ExoticS4.Paper.VacuumJointFractions
+import ExoticS4.Paper.VacuumSewingWiring
 import ExoticS4.Paper.VacuumSweepCone
 import ExoticS4.Spikes.AlternatingR3Bigon
 import ExoticS4.Spikes.AlternatingR3BoxRead
