@@ -25,6 +25,7 @@ import ExoticS4.Lib.Algebra.PoleRescaling
 import ExoticS4.Lib.Algebra.ReciprocalPoint
 import ExoticS4.Lib.Algebra.ReducibleMetabelian
 import ExoticS4.Lib.Algebra.RescaledRelations
+import ExoticS4.Lib.Algebra.ResidueFiberTorsionFree
 import ExoticS4.Lib.Algebra.SquareRootExtension
 import ExoticS4.Lib.Algebra.Support
 import ExoticS4.Lib.Algebra.Toolkit
