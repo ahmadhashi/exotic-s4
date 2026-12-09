@@ -112,6 +112,7 @@ import ExoticS4.Lib.Annular.MarkedWireBaseChange
 import ExoticS4.Lib.Annular.MarkedWireCut
 import ExoticS4.Lib.Annular.MatchingCupAdjoints
 import ExoticS4.Lib.Annular.MatchingFoamCut
+import ExoticS4.Lib.Annular.MatchingTraceComparison
 import ExoticS4.Lib.Annular.MeridianMatrixTrace
 import ExoticS4.Lib.Annular.MeridionalBankFaces
 import ExoticS4.Lib.Annular.MeridionalCollarReduction
