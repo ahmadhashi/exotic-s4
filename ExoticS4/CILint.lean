@@ -16,6 +16,7 @@ import ExoticS4.External.DiffTopTangent
 import ExoticS4.Lib.Algebra.ChargeSplitting
 import ExoticS4.Lib.Algebra.CurrentDerivation
 import ExoticS4.Lib.Algebra.GradedEckmannHilton
+import ExoticS4.Lib.Algebra.HorizontalLengthZero
 import ExoticS4.Lib.Algebra.HorizontalPoles
 import ExoticS4.Lib.Algebra.InsertionInjective
 import ExoticS4.Lib.Algebra.IntegralMeridian
