@@ -431,6 +431,7 @@ import ExoticS4.Lib.Gl2.Tangle.Movie.MM11MM12Symmetry
 import ExoticS4.Lib.Gl2.Tangle.Movie.MM12
 import ExoticS4.Lib.Gl2.Tangle.Movie.MM12Certificate
 import ExoticS4.Lib.Gl2.Tangle.Movie.MM12Decorated
+import ExoticS4.Lib.Gl2.Tangle.Movie.MM12PositiveDecorated
 import ExoticS4.Lib.Gl2.Tangle.Movie.MM12Transport
 import ExoticS4.Lib.Gl2.Tangle.Movie.MM13
 import ExoticS4.Lib.Gl2.Tangle.Movie.MM14
