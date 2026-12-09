@@ -615,6 +615,7 @@ import ExoticS4.Lib.Gl2.Tangle.SweepAround.DotDictionary
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.DotTransport
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.Filtration
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.LabelScale
+import ExoticS4.Lib.Gl2.Tangle.SweepAround.LastStrand
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.MatchParity
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.MirrorExchange
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.NestedR2
@@ -622,6 +623,7 @@ import ExoticS4.Lib.Gl2.Tangle.SweepAround.NestedSign
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.OrientationDictionary
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.PairCancel
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.ParallelEntry
+import ExoticS4.Lib.Gl2.Tangle.SweepAround.PartialTrace
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.PivotFiltration
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.PlacedComparison
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.PlacedR3
@@ -651,6 +653,7 @@ import ExoticS4.Lib.Gl2.Tangle.SweepAround.R3SignedSupport
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.R3Support
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.R3TransportedDifferential
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.RecutMatch
+import ExoticS4.Lib.Gl2.Tangle.SweepAround.ReorderMatch
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.ReverseMove
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.ReverseSign
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.RowComparison
@@ -671,9 +674,12 @@ import ExoticS4.Lib.Gl2.Tangle.SweepAround.SweepMove
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.SweepSlide
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.SweepWord
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.ThreeCrossings
+import ExoticS4.Lib.Gl2.Tangle.SweepAround.TraceMatch
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.TransposeSign
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.TurnThree
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.TurnedRow
+import ExoticS4.Lib.Gl2.Tangle.SweepAround.UniformMatch
+import ExoticS4.Lib.Gl2.Tangle.SweepAround.WordBeside
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.WordMatch
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.WordMove
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.ZeroCrossing
