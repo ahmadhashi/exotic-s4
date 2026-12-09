@@ -726,6 +726,7 @@ import ExoticS4.Lib.Gluing.FaceApertures
 import ExoticS4.Lib.Gluing.IndependentPageHom
 import ExoticS4.Lib.Gluing.Khovanov
 import ExoticS4.Lib.Gluing.KhovanovInputs
+import ExoticS4.Lib.Gluing.KhovanovLasagnaAssembly
 import ExoticS4.Lib.Gluing.LiftedDiskBirth
 import ExoticS4.Lib.Gluing.LocalizedBankMarks
 import ExoticS4.Lib.Gluing.MarkedBankSewing
