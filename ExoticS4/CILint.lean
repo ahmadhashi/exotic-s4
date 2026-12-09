@@ -1213,6 +1213,7 @@ import ExoticS4.Lib.Movie.LeeFiniteSurface
 import ExoticS4.Lib.Movie.LeeGraft
 import ExoticS4.Lib.Movie.LeeGraftGeometry
 import ExoticS4.Lib.Movie.LeeIsotopy
+import ExoticS4.Lib.Movie.LeeLasagnaSphere
 import ExoticS4.Lib.Movie.LeeLasagnaTheory
 import ExoticS4.Lib.Movie.LeeMultiGraft
 import ExoticS4.Lib.Movie.LeeMultiGraftGeometry
