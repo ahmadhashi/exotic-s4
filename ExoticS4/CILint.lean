@@ -610,6 +610,7 @@ import ExoticS4.Lib.Gl2.Tangle.SweepAround.Beside
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.BigonRemoval
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.BottomBigon
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.BottomCancel
+import ExoticS4.Lib.Gl2.Tangle.SweepAround.BottomStep
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.BoundaryDots
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.BraidSweep
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.ClosedR2
@@ -663,6 +664,7 @@ import ExoticS4.Lib.Gl2.Tangle.SweepAround.RecutMatch
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.ReorderMatch
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.ReverseMove
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.ReverseSign
+import ExoticS4.Lib.Gl2.Tangle.SweepAround.Rotation
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.RowComparison
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.SignedAgreement
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.SignedAssembly
@@ -686,6 +688,7 @@ import ExoticS4.Lib.Gl2.Tangle.SweepAround.TransposeSign
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.TurnThree
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.TurnedRow
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.UniformMatch
+import ExoticS4.Lib.Gl2.Tangle.SweepAround.Unpad
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.WordBeside
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.WordMatch
 import ExoticS4.Lib.Gl2.Tangle.SweepAround.WordMove
