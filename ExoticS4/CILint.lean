@@ -1446,6 +1446,7 @@ import ExoticS4.Lib.Strict.TorusBandObstruction
 import ExoticS4.Lib.Strict.Totalization
 import ExoticS4.Lib.Strict.TowerCohomology
 import ExoticS4.Lib.Strict.TraceAlexanderWhitney
+import ExoticS4.Lib.Strict.TraceAlexanderWhitneyList
 import ExoticS4.Lib.Strict.TraceBoundary
 import ExoticS4.Lib.Strict.TraceCategory
 import ExoticS4.Lib.Strict.TraceCategoryUnit
