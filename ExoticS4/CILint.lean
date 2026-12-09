@@ -421,9 +421,11 @@ import ExoticS4.Lib.Gl2.Tangle.Movie.MM14Cylinder
 import ExoticS4.Lib.Gl2.Tangle.Movie.MM14Differential
 import ExoticS4.Lib.Gl2.Tangle.Movie.MM14Endpoint
 import ExoticS4.Lib.Gl2.Tangle.Movie.MM15
+import ExoticS4.Lib.Gl2.Tangle.Movie.MM15Clip
 import ExoticS4.Lib.Gl2.Tangle.Movie.MM15Cone
 import ExoticS4.Lib.Gl2.Tangle.Movie.MM15ConeDual
 import ExoticS4.Lib.Gl2.Tangle.Movie.MM15Coordinates
+import ExoticS4.Lib.Gl2.Tangle.Movie.MM15CubeIso
 import ExoticS4.Lib.Gl2.Tangle.Movie.MM15Differential
 import ExoticS4.Lib.Gl2.Tangle.Movie.MM15PlacedEntries
 import ExoticS4.Lib.Gl2.Tangle.Movie.MM15Placement
