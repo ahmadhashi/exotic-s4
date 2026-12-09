@@ -2330,6 +2330,7 @@ import ExoticS4.Paper.PageEstimate.UpperSeries
 import ExoticS4.Paper.PageEstimate.UpperTruncation
 import ExoticS4.Paper.PagePlacedEndActions
 import ExoticS4.Paper.PageQuotientComparison
+import ExoticS4.Paper.PageQuotientFaithfulness
 import ExoticS4.Paper.PageSourceFractions
 import ExoticS4.Paper.PageVacuumCone
 import ExoticS4.Paper.PageVerdierCone
