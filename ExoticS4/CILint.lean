@@ -132,6 +132,7 @@ import ExoticS4.Lib.Annular.MeridionalSlabs
 import ExoticS4.Lib.Annular.MeridionalSubdivision
 import ExoticS4.Lib.Annular.MeridionalWordPlacement
 import ExoticS4.Lib.Annular.MixedDefectTrace
+import ExoticS4.Lib.Annular.MixedDefectWireJet
 import ExoticS4.Lib.Annular.MovingApertureAction
 import ExoticS4.Lib.Annular.MovingApertureFamilies
 import ExoticS4.Lib.Annular.MovingPolarAttachment
