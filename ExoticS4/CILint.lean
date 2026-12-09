@@ -2330,6 +2330,7 @@ import ExoticS4.Paper.PlanarHom.BlueEndpointGrid
 import ExoticS4.Paper.PlanarHom.BlueEndpointMotion
 import ExoticS4.Paper.PlanarHom.BottomKunneth
 import ExoticS4.Paper.PlanarHom.Catalan
+import ExoticS4.Paper.PlanarHom.CutComplexTensorTransfer
 import ExoticS4.Paper.PlanarHom.CutWords
 import ExoticS4.Paper.PlanarHom.Cycle
 import ExoticS4.Paper.PlanarHom.Degree
