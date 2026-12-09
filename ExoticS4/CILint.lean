@@ -2276,6 +2276,7 @@ import ExoticS4.Paper.PageCuffCone
 import ExoticS4.Paper.PageDenominatorAction
 import ExoticS4.Paper.PageDenominatorArrow
 import ExoticS4.Paper.PageDenominatorImage
+import ExoticS4.Paper.PageEndComparisonWiring
 import ExoticS4.Paper.PageEstimate.Braid
 import ExoticS4.Paper.PageEstimate.CapCoend
 import ExoticS4.Paper.PageEstimate.CounitEntry
