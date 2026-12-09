@@ -1593,6 +1593,7 @@ import ExoticS4.Paper.Characters.CompanionSignGluing
 import ExoticS4.Paper.Characters.ConcreteBarPresentations
 import ExoticS4.Paper.Characters.ConcreteMatchedPin
 import ExoticS4.Paper.Characters.ConcretePinExternalRigidity
+import ExoticS4.Paper.Characters.ConcretePinIntegralCycleFace
 import ExoticS4.Paper.Characters.ConcretePinIntegralDescent
 import ExoticS4.Paper.Characters.ConstituentDensity
 import ExoticS4.Paper.Characters.CycleFaceEigenbasis
