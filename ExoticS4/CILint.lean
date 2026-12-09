@@ -2365,6 +2365,7 @@ import ExoticS4.Paper.PlanarHom.MatchingForms
 import ExoticS4.Paper.PlanarHom.MatchingTensors
 import ExoticS4.Paper.PlanarHom.Model
 import ExoticS4.Paper.PlanarHom.Propagation
+import ExoticS4.Paper.PlanarHom.PureLabelPadding
 import ExoticS4.Paper.PlanarHom.Recovery
 import ExoticS4.Paper.PlanarHom.Shuffle
 import ExoticS4.Paper.PlanarHom.Simplex
