@@ -1713,6 +1713,7 @@ import ExoticS4.Paper.Characters.TranscendentalDensity
 import ExoticS4.Paper.Characters.TranscendentalDensityTorus
 import ExoticS4.Paper.Characters.TransferTwistTail
 import ExoticS4.Paper.Characters.TwoPrimeCharacters
+import ExoticS4.Paper.Characters.TwoPrimeRigidMatchedPin
 import ExoticS4.Paper.Characters.UnconditionalCycleFace
 import ExoticS4.Paper.Characters.UnconditionalPinTests
 import ExoticS4.Paper.Characters.VaryingPrimes
