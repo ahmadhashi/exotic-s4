@@ -1779,6 +1779,7 @@ import ExoticS4.Paper.Heart.UnitClassZigzag
 import ExoticS4.Paper.LoopSurgery.HomotopySphereAlgebra
 import ExoticS4.Paper.LoopSurgery.HopfPower
 import ExoticS4.Paper.LoopSurgery.LaurentFactor
+import ExoticS4.Paper.LoopSurgery.SmithChanges
 import ExoticS4.Paper.LoopSurgery.SphereTubing
 import ExoticS4.Paper.LoopSurgery.SurfaceClasses
 import ExoticS4.Paper.Manifold.AEndBlockCharts
