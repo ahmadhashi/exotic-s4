@@ -1076,6 +1076,7 @@ import ExoticS4.Lib.Lasagna.CapNormalMeridian
 import ExoticS4.Lib.Lasagna.Compress
 import ExoticS4.Lib.Lasagna.Filling
 import ExoticS4.Lib.Lasagna.Khovanov
+import ExoticS4.Lib.Lasagna.KhovanovSplitStates
 import ExoticS4.Lib.Lasagna.KhovanovVacuum
 import ExoticS4.Lib.Lasagna.Map
 import ExoticS4.Lib.Lasagna.Module
