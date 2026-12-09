@@ -1745,6 +1745,7 @@ import ExoticS4.Paper.ChargeTorsion
 import ExoticS4.Paper.CollisionRootLift
 import ExoticS4.Paper.Construction
 import ExoticS4.Paper.Detection
+import ExoticS4.Paper.DetectionAssemblyWiring
 import ExoticS4.Paper.DetectionCapLift
 import ExoticS4.Paper.DetectionComparison
 import ExoticS4.Paper.DetectionPageSewing
