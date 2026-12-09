@@ -1628,6 +1628,7 @@ import ExoticS4.Paper.Characters.CyclotomicDisjoint
 import ExoticS4.Paper.Characters.CyclotomicReduction
 import ExoticS4.Paper.Characters.CyclotomicTrace
 import ExoticS4.Paper.Characters.Descent
+import ExoticS4.Paper.Characters.DetectionPinAssembly
 import ExoticS4.Paper.Characters.DetectionPrimes
 import ExoticS4.Paper.Characters.DistinctFieldPrescriptions
 import ExoticS4.Paper.Characters.DistinctFieldSpecialization
