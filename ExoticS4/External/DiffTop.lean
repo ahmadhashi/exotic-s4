@@ -6,6 +6,7 @@ module
 public import ExoticS4.Lib.Annular.FramedExterior
 public import ExoticS4.Lib.Topology.CriticalValueCrossings
 public import TauCeti.Geometry.Manifold.Boundary.Collar.Smooth
+public import TauCeti.Geometry.Manifold.Boundary.Collar.Existence
 public import TauCeti.Geometry.Manifold.Morse.Basic
 public import TauCeti.Geometry.Manifold.TubularNeighborhood.Existence
 public import TauCeti.Topology.Homotopy.HomotopyGroup.WeakHomotopyEquivalence
@@ -138,19 +139,25 @@ theorem exists_neatSurfaceCollars (e : SmoothEmbedding (𝓡∂ 2) (𝓡∂ 4) �
       (∀ y : B, c (y, normalIioOpensZero one_pos) = y.val.val) ∧
       ∀ x : ↥((𝓡∂ 2).boundary S), ∀ t,
         e (cs (x, t)) = c (⟨⟨e x, (he.1 x).2 x.property⟩, hB x⟩, t) := by
+  -- Upstream supplies compatible collars for a neat embedding
+  -- (`ExoticS4.exists_smoothCollar_comp_eq`, Hirsch Ch. 4 Thm 6.2) via the same
+  -- inward-flow argument recorded here previously. Take the ambient collar of `W`
+  -- and restrict it to the whole of `∂W`; the source collar is chosen to match.
   let := isManifold_boundary (n := 3) (k := ∞) W
   have : LocallyCompactSpace (EuclideanHalfSpace 4) := (𝓡∂ 4).locallyCompactSpace
   have : LocallyCompactSpace W := ChartedSpace.locallyCompactSpace (EuclideanHalfSpace 4) W
   obtain ⟨cs, cw, hcomp⟩ := exists_smoothCollar_comp_eq (k := 1) (m := 3)
     e.isSmoothEmbedding_toFun he.1
-  refine ⟨cs, ⊤, fun _ ↦ trivial, fun p ↦ cw (p.1.val, p.2), fun p ↦ ?_,
+  refine ⟨cs, ⊤, fun _ ↦ trivial, fun p ↦ cw (p.1.val, p.2), ?_,
     fun p q h ↦ ?_, fun y ↦ cw.apply_zero y.val, fun x t ↦ hcomp x t⟩
-  · exact IsLocalDiffeomorphAt.comp
+  · intro p
+    exact IsLocalDiffeomorphAt.comp
       (hf := (isLocalDiffeomorph_subtype_val p.1).prodMap
         ((Diffeomorph.refl (𝓡∂ 1) (normalIioOpens 1) ∞).isLocalDiffeomorph p.2))
       (hg := cw.isLocalDiffeomorph _)
-  · have := cw.injective h
-    exact Prod.ext_iff.2 ⟨Subtype.ext (Prod.mk.inj this).1, (Prod.mk.inj this).2⟩
+  · next p q h =>
+    have hinj := cw.injective h
+    exact Prod.ext_iff.2 ⟨Subtype.ext (Prod.mk.inj hinj).1, (Prod.mk.inj hinj).2⟩
 
 /-- The tubular neighbourhood of a compact neat surface with a supplied smooth
 normal trivialization. Hirsch, *Differential Topology* (1976), Ch. 4, Theorem
