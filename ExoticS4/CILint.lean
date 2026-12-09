@@ -2391,6 +2391,7 @@ import ExoticS4.Paper.SkeinWidth.MatchingCount
 import ExoticS4.Paper.SkeinWidth.PackingAsymptotics
 import ExoticS4.Paper.SkeinWidth.PackingTensors
 import ExoticS4.Paper.SkeinWidth.Rematching
+import ExoticS4.Paper.SkeinWidth.RematchingCount
 import ExoticS4.Paper.Survival.PairedComparison
 import ExoticS4.Paper.Survival.ProductCap
 import ExoticS4.Paper.VacuumJointFractions
