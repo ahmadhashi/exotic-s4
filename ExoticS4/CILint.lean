@@ -1788,6 +1788,7 @@ import ExoticS4.Paper.Heart.QuantumLayer
 import ExoticS4.Paper.Heart.StagedFiltration
 import ExoticS4.Paper.Heart.Statement
 import ExoticS4.Paper.Heart.ThroughState
+import ExoticS4.Paper.Heart.ThroughStateCharacter
 import ExoticS4.Paper.Heart.ThroughStateCube
 import ExoticS4.Paper.Heart.UnitClassZigzag
 import ExoticS4.Paper.LoopSurgery.HomotopySphereAlgebra
