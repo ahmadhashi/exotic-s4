@@ -2380,6 +2380,7 @@ import ExoticS4.Paper.SewingWidthTuple
 import ExoticS4.Paper.SewingWidthValuation
 import ExoticS4.Paper.SignedCocenterSaddles
 import ExoticS4.Paper.SkeinWidth.DimensionCount
+import ExoticS4.Paper.SkeinWidth.MatchingCount
 import ExoticS4.Paper.SkeinWidth.PackingAsymptotics
 import ExoticS4.Paper.SkeinWidth.PackingTensors
 import ExoticS4.Paper.SkeinWidth.Rematching
