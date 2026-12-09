@@ -509,6 +509,7 @@ import ExoticS4.Lib.Gl2.Tangle.Movie.SignedR3Events
 import ExoticS4.Lib.Gl2.Tangle.Movie.SignedRecut
 import ExoticS4.Lib.Gl2.Tangle.Movie.SingleHom
 import ExoticS4.Lib.Gl2.Tangle.Movie.SplitKunneth
+import ExoticS4.Lib.Gl2.Tangle.Movie.SplitKunnethCoherence
 import ExoticS4.Lib.Gl2.Tangle.Movie.StackAssoc
 import ExoticS4.Lib.Gl2.Tangle.Movie.StackColumn
 import ExoticS4.Lib.Gl2.Tangle.Movie.StackInverse
