@@ -921,6 +921,7 @@ import ExoticS4.Lib.Homological.EndTelescopeMaps
 import ExoticS4.Lib.Homological.EvenEndNilpotence
 import ExoticS4.Lib.Homological.FieldFormality
 import ExoticS4.Lib.Homological.Filtration
+import ExoticS4.Lib.Homological.FirstPageRank
 import ExoticS4.Lib.Homological.GComplex
 import ExoticS4.Lib.Homological.GComplexInverse
 import ExoticS4.Lib.Homological.GComplexTransport
