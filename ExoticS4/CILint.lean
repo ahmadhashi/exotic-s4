@@ -1569,6 +1569,7 @@ import ExoticS4.Main
 import ExoticS4.Paper.Annular
 import ExoticS4.Paper.AnnularClosure
 import ExoticS4.Paper.AnnularCocenterComparison
+import ExoticS4.Paper.AnnularCocenterTraceWiring
 import ExoticS4.Paper.AnnularComparisonAssembly
 import ExoticS4.Paper.AnnularComparisonData
 import ExoticS4.Paper.AnnularShadow
