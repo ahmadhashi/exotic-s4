@@ -2342,6 +2342,7 @@ import ExoticS4.Paper.PageEstimate.TranslatedBar
 import ExoticS4.Paper.PageEstimate.UnitClassCube
 import ExoticS4.Paper.PageEstimate.UpperSeries
 import ExoticS4.Paper.PageEstimate.UpperTruncation
+import ExoticS4.Paper.PageLocalizationAssembly
 import ExoticS4.Paper.PagePlacedEndActions
 import ExoticS4.Paper.PageQuotientComparison
 import ExoticS4.Paper.PageQuotientFaithfulness
