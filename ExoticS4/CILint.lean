@@ -1788,6 +1788,7 @@ import ExoticS4.Paper.Heart.CubeFiltration
 import ExoticS4.Paper.Heart.FilteredSource
 import ExoticS4.Paper.Heart.FinalInputs
 import ExoticS4.Paper.Heart.FirstPage
+import ExoticS4.Paper.Heart.Lemma11_4Assembly
 import ExoticS4.Paper.Heart.PageInputs
 import ExoticS4.Paper.Heart.PerverseSorting
 import ExoticS4.Paper.Heart.Placement
