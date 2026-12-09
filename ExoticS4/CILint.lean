@@ -2235,6 +2235,7 @@ import ExoticS4.Paper.PlanarHom.Cycle
 import ExoticS4.Paper.PlanarHom.Degree
 import ExoticS4.Paper.PlanarHom.GradedTransfer
 import ExoticS4.Paper.PlanarHom.ListEnds
+import ExoticS4.Paper.PlanarHom.MatchingFoamConcentration
 import ExoticS4.Paper.PlanarHom.MatchingFoamCutModel
 import ExoticS4.Paper.PlanarHom.MatchingForms
 import ExoticS4.Paper.PlanarHom.MatchingTensors
