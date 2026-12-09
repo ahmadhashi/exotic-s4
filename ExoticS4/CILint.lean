@@ -14,6 +14,7 @@ import ExoticS4.External.DiffTopSurfaceCapping
 import ExoticS4.External.DiffTopSurfaceCircle
 import ExoticS4.External.DiffTopTangent
 import ExoticS4.Lib.Algebra.ChargeSplitting
+import ExoticS4.Lib.Algebra.CurrentDerivation
 import ExoticS4.Lib.Algebra.GradedEckmannHilton
 import ExoticS4.Lib.Algebra.InsertionInjective
 import ExoticS4.Lib.Algebra.IntegralMeridian
