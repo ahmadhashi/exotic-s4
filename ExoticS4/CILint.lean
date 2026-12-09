@@ -476,6 +476,9 @@ import ExoticS4.Lib.Gl2.Tangle.Movie.MM7Clip
 import ExoticS4.Lib.Gl2.Tangle.Movie.MM7Entries
 import ExoticS4.Lib.Gl2.Tangle.Movie.MM7Recut
 import ExoticS4.Lib.Gl2.Tangle.Movie.MM8
+import ExoticS4.Lib.Gl2.Tangle.Movie.MM8Clip
+import ExoticS4.Lib.Gl2.Tangle.Movie.MM8CubeRecut
+import ExoticS4.Lib.Gl2.Tangle.Movie.MM8Recut
 import ExoticS4.Lib.Gl2.Tangle.Movie.MM9
 import ExoticS4.Lib.Gl2.Tangle.Movie.MM9Clip
 import ExoticS4.Lib.Gl2.Tangle.Movie.MM9Cube
