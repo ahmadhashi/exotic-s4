@@ -1593,6 +1593,7 @@ import ExoticS4.Paper.AnnularCocenterComparison
 import ExoticS4.Paper.AnnularCocenterTraceWiring
 import ExoticS4.Paper.AnnularComparisonAssembly
 import ExoticS4.Paper.AnnularComparisonData
+import ExoticS4.Paper.AnnularHeartAssembly
 import ExoticS4.Paper.AnnularShadow
 import ExoticS4.Paper.BasedPageLoops
 import ExoticS4.Paper.Characters
