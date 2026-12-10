@@ -41,6 +41,7 @@ import ExoticS4.Lib.Algebra.PoleRescaling
 import ExoticS4.Lib.Algebra.ProfileBaseChange
 import ExoticS4.Lib.Algebra.ProfileKernel
 import ExoticS4.Lib.Algebra.QuadraticSeparability
+import ExoticS4.Lib.Algebra.RadialAssociator
 import ExoticS4.Lib.Algebra.RadialLambda
 import ExoticS4.Lib.Algebra.ReciprocalPoint
 import ExoticS4.Lib.Algebra.ReducibleMetabelian
@@ -1766,6 +1767,7 @@ import ExoticS4.Paper.Characters.WeierstrassDegree
 import ExoticS4.Paper.Characters.WeierstrassPlace
 import ExoticS4.Paper.ChargeRecipients
 import ExoticS4.Paper.ChargeTorsion
+import ExoticS4.Paper.ChargeStructure
 import ExoticS4.Paper.GammaTorsion
 import ExoticS4.Paper.CollisionRootLift
 import ExoticS4.Paper.Construction
@@ -2332,6 +2334,7 @@ import ExoticS4.Paper.NeutralSewing.NeutralSector
 import ExoticS4.Paper.NeutralSewing.Projection
 import ExoticS4.Paper.NeutralSewing.RootDescent
 import ExoticS4.Paper.NeutralSewing.RootProjectors
+import ExoticS4.Paper.NeutralSewing.SignCharge
 import ExoticS4.Paper.NeutralSewing.SlotBarRegression
 import ExoticS4.Paper.NeutralSewing.SlotCharge
 import ExoticS4.Paper.NeutralSewing.SweepPlacement
