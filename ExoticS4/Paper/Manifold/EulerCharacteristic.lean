@@ -78,7 +78,7 @@ noncomputable section
 /-! ### Section 1: Homotopy invariance, basic spaces, and disjoint unions -/
 
 /-- Homotopy equivalences induce linear equivalences on `ratHomology`. -/
-def ratHomologyEquiv_of_homotopyEquiv {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+def ratHomologyEquivOfHomotopyEquiv {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
     (e : ContinuousMap.HomotopyEquiv X Y) (n : ℕ) :
     ratHomology X n ≃ₗ[ℚ] ratHomology Y n :=
   (HomotopySphere.singularHomologyEquiv ℚ X n).trans <|
@@ -87,15 +87,15 @@ def ratHomologyEquiv_of_homotopyEquiv {X Y : Type} [TopologicalSpace X] [Topolog
       (HomotopySphere.singularHomologyEquiv ℚ Y n).symm
 
 /-- Homeomorphisms induce linear equivalences on `ratHomology`. -/
-def ratHomologyEquiv_of_homeomorph {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+def ratHomologyEquivOfHomeomorph {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
     (e : X ≃ₜ Y) (n : ℕ) :
     ratHomology X n ≃ₗ[ℚ] ratHomology Y n :=
-  ratHomologyEquiv_of_homotopyEquiv e.toHomotopyEquiv n
+  ratHomologyEquivOfHomotopyEquiv e.toHomotopyEquiv n
 
 theorem finite_ratHomology_of_homotopyEquiv {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
     (e : ContinuousMap.HomotopyEquiv X Y) {n : ℕ} (h : Module.Finite ℚ (ratHomology X n)) :
     Module.Finite ℚ (ratHomology Y n) :=
-  Module.Finite.equiv (ratHomologyEquiv_of_homotopyEquiv e n)
+  Module.Finite.equiv (ratHomologyEquivOfHomotopyEquiv e n)
 
 theorem finite_ratHomology_of_homeomorph {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
     (e : X ≃ₜ Y) {n : ℕ} (h : Module.Finite ℚ (ratHomology X n)) :
@@ -106,7 +106,7 @@ theorem isZero_ratHomology_of_homotopyEquiv {X Y : Type} [TopologicalSpace X] [T
     (e : ContinuousMap.HomotopyEquiv X Y) {n : ℕ} (h : Limits.IsZero (ratHomology X n)) :
     Limits.IsZero (ratHomology Y n) := by
   rw [ModuleCat.isZero_iff_subsingleton] at h ⊢
-  exact (ratHomologyEquiv_of_homotopyEquiv e n).toEquiv.subsingleton_congr.mp h
+  exact (ratHomologyEquivOfHomotopyEquiv e n).toEquiv.subsingleton_congr.mp h
 
 theorem isZero_ratHomology_of_homeomorph {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
     (e : X ≃ₜ Y) {n : ℕ} (h : Limits.IsZero (ratHomology X n)) :
@@ -119,7 +119,7 @@ theorem eulerChar4_eq_of_homotopyEquiv {X Y : Type} [TopologicalSpace X] [Topolo
     eulerChar4 X = eulerChar4 Y := by
   unfold eulerChar4
   refine Finset.sum_congr rfl fun i _ ↦ ?_
-  rw [(ratHomologyEquiv_of_homotopyEquiv e i).finrank_eq]
+  rw [(ratHomologyEquivOfHomotopyEquiv e i).finrank_eq]
 
 /-- `eulerChar4` is invariant under homeomorphism. -/
 theorem eulerChar4_eq_of_homeomorph {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
@@ -261,7 +261,7 @@ theorem eulerChar4_contractible (X : Type) [TopologicalSpace X] [ContractibleSpa
   norm_num
 
 /-- Singular homology splits over a disjoint open cover `U ∪ V = univ`. -/
-def ratHomologyEquiv_disjointCover {X : Type} [TopologicalSpace X] {U V : Set X}
+def ratHomologyEquivDisjointCover {X : Type} [TopologicalSpace X] {U V : Set X}
     (hU : IsOpen U) (hV : IsOpen V) (hUV : U ∪ V = Set.univ) (hd : Disjoint U V) (n : ℕ) :
     (ratHomology ↥U n × ratHomology ↥V n) ≃ₗ[ℚ] ratHomology X n :=
   (LinearEquiv.prodCongr
@@ -275,7 +275,7 @@ theorem finite_ratHomology_disjointCover {X : Type} [TopologicalSpace X] {U V : 
     (hfinU : Module.Finite ℚ (ratHomology ↥U n))
     (hfinV : Module.Finite ℚ (ratHomology ↥V n)) :
     Module.Finite ℚ (ratHomology X n) :=
-  Module.Finite.equiv (ratHomologyEquiv_disjointCover hU hV hUV hd n)
+  Module.Finite.equiv (ratHomologyEquivDisjointCover hU hV hUV hd n)
 
 theorem isZero_ratHomology_disjointCover {X : Type} [TopologicalSpace X] {U V : Set X}
     (hU : IsOpen U) (hV : IsOpen V) (hUV : U ∪ V = Set.univ) (hd : Disjoint U V) {n : ℕ}
@@ -283,7 +283,7 @@ theorem isZero_ratHomology_disjointCover {X : Type} [TopologicalSpace X] {U V : 
     (hzV : Limits.IsZero (ratHomology ↥V n)) :
     Limits.IsZero (ratHomology X n) := by
   rw [ModuleCat.isZero_iff_subsingleton] at hzU hzV ⊢
-  exact (ratHomologyEquiv_disjointCover hU hV hUV hd n).toEquiv.subsingleton_congr.mp inferInstance
+  exact (ratHomologyEquivDisjointCover hU hV hUV hd n).toEquiv.subsingleton_congr.mp inferInstance
 
 /-- `eulerChar4` is additive over a disjoint open cover. -/
 theorem eulerChar4_disjointCover {X : Type} [TopologicalSpace X] {U V : Set X}
@@ -299,11 +299,11 @@ theorem eulerChar4_disjointCover {X : Type} [TopologicalSpace X] {U V : Set X}
   have := hfinV i hi'
   have hr : Module.finrank ℚ (ratHomology X i) =
       Module.finrank ℚ (ratHomology ↥U i) + Module.finrank ℚ (ratHomology ↥V i) := by
-    rw [← (ratHomologyEquiv_disjointCover hU hV hUV hd i).finrank_eq, Module.finrank_prod]
+    rw [← (ratHomologyEquivDisjointCover hU hV hUV hd i).finrank_eq, Module.finrank_prod]
   rw [hr, Nat.cast_add, mul_add]
 
 /-- Singular homology of a disjoint topological sum `X ⊕ Y`. -/
-def ratHomologyEquiv_sum (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] (n : ℕ) :
+def ratHomologyEquivSum (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] (n : ℕ) :
     (ratHomology X n × ratHomology Y n) ≃ₗ[ℚ] ratHomology (X ⊕ Y) n := by
   have hU : IsOpen (Set.range (Sum.inl : X → X ⊕ Y)) := IsOpenEmbedding.inl.isOpen_range
   have hV : IsOpen (Set.range (Sum.inr : Y → X ⊕ Y)) := IsOpenEmbedding.inr.isOpen_range
@@ -314,20 +314,20 @@ def ratHomologyEquiv_sum (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] 
     rintro _ ⟨x, rfl⟩ ⟨y, h⟩
     cases h
   exact (LinearEquiv.prodCongr
-    (ratHomologyEquiv_of_homeomorph IsOpenEmbedding.inl.isEmbedding.toHomeomorph n)
-    (ratHomologyEquiv_of_homeomorph IsOpenEmbedding.inr.isEmbedding.toHomeomorph n)).trans
-    (ratHomologyEquiv_disjointCover hU hV hUV hd n)
+    (ratHomologyEquivOfHomeomorph IsOpenEmbedding.inl.isEmbedding.toHomeomorph n)
+    (ratHomologyEquivOfHomeomorph IsOpenEmbedding.inr.isEmbedding.toHomeomorph n)).trans
+    (ratHomologyEquivDisjointCover hU hV hUV hd n)
 
 theorem finite_ratHomology_sum {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] {n : ℕ}
     (hX : Module.Finite ℚ (ratHomology X n)) (hY : Module.Finite ℚ (ratHomology Y n)) :
     Module.Finite ℚ (ratHomology (X ⊕ Y) n) :=
-  Module.Finite.equiv (ratHomologyEquiv_sum X Y n)
+  Module.Finite.equiv (ratHomologyEquivSum X Y n)
 
 theorem isZero_ratHomology_sum {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] {n : ℕ}
     (hX : Limits.IsZero (ratHomology X n)) (hY : Limits.IsZero (ratHomology Y n)) :
     Limits.IsZero (ratHomology (X ⊕ Y) n) := by
   rw [ModuleCat.isZero_iff_subsingleton] at hX hY ⊢
-  exact (ratHomologyEquiv_sum X Y n).toEquiv.subsingleton_congr.mp inferInstance
+  exact (ratHomologyEquivSum X Y n).toEquiv.subsingleton_congr.mp inferInstance
 
 /-- `eulerChar4` is additive over topological sums. -/
 theorem eulerChar4_sum {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
@@ -342,7 +342,7 @@ theorem eulerChar4_sum {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
   have := hfinY i hi'
   have hr : Module.finrank ℚ (ratHomology (X ⊕ Y) i) =
       Module.finrank ℚ (ratHomology X i) + Module.finrank ℚ (ratHomology Y i) := by
-    rw [← (ratHomologyEquiv_sum X Y i).finrank_eq, Module.finrank_prod]
+    rw [← (ratHomologyEquivSum X Y i).finrank_eq, Module.finrank_prod]
   rw [hr, Nat.cast_add, mul_add]
 
 /-- Homeomorphism `Bool × Y ≃ₜ Y ⊕ Y`. -/
@@ -2062,20 +2062,23 @@ structure KnotBarEulerCover (X : ClosedSmooth4) where
   /-- Each attached piece carries a `Circle` factor `piece j ≃ₕ Circle × H_j` with `H₄(H_j) = 0`. -/
   pieceFactor : Fin numPieces → Type
   [pieceFactorTop : ∀ j, TopologicalSpace (pieceFactor j)]
+  /-- Homotopy equivalence identifying piece `j` with `Circle × pieceFactor j`. -/
   pieceEquiv : ∀ j, ContinuousMap.HomotopyEquiv ↥(piece j) (Circle × pieceFactor j)
   pieceFactor_finite : ∀ j, ∀ i < 5, Module.Finite ℚ (ratHomology (pieceFactor j) i)
   pieceFactor_four : ∀ j, Limits.IsZero (ratHomology (pieceFactor j) 4)
-  /-- Each overlap `stage j ∩ piece j` is a finite disjoint union of `Circle`-factor collars
-  `Circle × S_{j, r}` with `H₃(S_{j, r}) = H₄(S_{j, r}) = 0` (e.g., two `S¹ × pants` collars for a
-  handle bar, two solid-torus collars for cable bar `67`, or a `T² × (S¹ × (1, ∞))` collar for a
-  cap). -/
+  /-- Number of disjoint open collar components in the overlap `stage j ∩ piece j`
+  (e.g., two `S¹ × pants` collars for a handle bar, two solid-torus collars for cable bar `67`,
+  or one `T² × (S¹ × (1, ∞))` collar for a cap). -/
   overlapComponents : Fin numPieces → ℕ
+  /-- The `r`-th open collar component of the overlap `stage j ∩ piece j`. -/
   overlapPart : ∀ j, Fin (overlapComponents j) → Set ↥(stage j.castSucc ∩ piece j)
   overlapPart_open : ∀ j r, IsOpen (overlapPart j r)
   overlapPart_disjoint : ∀ j, Pairwise fun r s ↦ Disjoint (overlapPart j r) (overlapPart j s)
   overlapPart_cover : ∀ j, (⋃ r, overlapPart j r) = Set.univ
+  /-- The co-factor space `S_{j, r}` with `H₃ = H₄ = 0` for the `r`-th overlap component. -/
   overlapFactor : ∀ j, Fin (overlapComponents j) → Type
   [overlapFactorTop : ∀ j r, TopologicalSpace (overlapFactor j r)]
+  /-- Homotopy equivalence identifying the `r`-th overlap component with `Circle × S_{j, r}`. -/
   overlapEquiv : ∀ j r,
     ContinuousMap.HomotopyEquiv ↥(overlapPart j r) (Circle × overlapFactor j r)
   overlapFactor_finite : ∀ j r, ∀ i < 5, Module.Finite ℚ (ratHomology (overlapFactor j r) i)
