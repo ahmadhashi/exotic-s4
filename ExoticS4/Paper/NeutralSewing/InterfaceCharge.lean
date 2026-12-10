@@ -266,6 +266,16 @@ theorem addSubgroup_intPi_fg {ι : Type*} [Finite ι] (T : AddSubgroup (ι → �
   (Submodule.fg_iff_addSubgroup_fg T.toIntSubmodule).mp
     ((isNoetherian_intPi).noetherian _)
 
+/-- The image `C₁` of the incidence relation is a finitely generated subgroup of the incidence
+lattice: it is a subgroup of `C₀`, which is a Noetherian `ℤ`-module. -/
+theorem incidenceRelation_range_fg (I : Interface Slot Piece) :
+    I.incidenceRelation.range.FG := by
+  classical
+  have hNoeth : IsNoetherian ℤ ↥I.offsets :=
+    isNoetherian_submodule' I.offsets.toIntSubmodule
+  exact (Submodule.fg_iff_addSubgroup_fg I.incidenceRelation.range.toIntSubmodule).mp
+    (IsNoetherian.noetherian _)
+
 /-- `EvenCharge` is finitely generated as an additive group. -/
 theorem evenCharge_fg : IsAddFG EvenCharge := by
   unfold EvenCharge
@@ -314,5 +324,20 @@ noncomputable abbrev SewingCharge {Cuff Pants Slot Seam Match : Type} [Fintype S
     (pages : Interface Cuff Pants) (exterior : Interface Slot Seam)
     (marks : Interface.MatchMarks Slot Match) :=
   pages.IncidenceCharge × exterior.MatchCharge marks
+
+/-- For finite pages, a finite cuff set and a finite exterior slot set, the one-color charge
+group `Γ` (X l.2790) is finitely generated: it is a finite product of the finitely generated
+`B_Σ` and `B_YM` above. -/
+theorem sewingCharge_fg {Cuff Pants Slot Seam Match : Type} [Finite Cuff]
+    [Finite Slot] [Finite Match] [Fintype Slot]
+    (pages : Interface Cuff Pants) (exterior : Interface Slot Seam)
+    (marks : Interface.MatchMarks Slot Match) :
+    IsAddFG (SewingCharge pages exterior marks) := by
+  classical
+  have h1 : IsAddFG pages.IncidenceCharge :=
+    Interface.incidenceCharge_fg (Piece := Pants) pages
+  have h2 : IsAddFG (exterior.MatchCharge marks) :=
+    Interface.matchCharge_fg (Slot := Slot) (Piece := Seam) (Match := Match) exterior marks
+  exact inferInstance
 
 end ExoticS4.NeutralSewing
