@@ -593,7 +593,8 @@ def Hom.toQuotientCohomology (f : Hom A B) :
   deg_le h q _ hx := f.mapH_mem_Hdeg hx
 
 /-- The embedding of a deformation retract induces an isomorphism on cohomology. -/
-theorem DeformationRetract.embed_quasiIso (r : DeformationRetract A B) : r.embed.QuasiIso := by
+private theorem deformationRetract_embed_quasiIso (r : DeformationRetract A B) :
+    r.embed.QuasiIso := by
   have hpe (ξ : B.H) : r.project.mapH (r.embed.mapH ξ) = ξ := by
     rw [← Hom.mapH_comp]
     exact (Hom.mapH_congr (ψ := Hom.id B) r.project_include ξ).trans (Hom.mapH_id B ξ)
@@ -614,7 +615,7 @@ theorem Hom.quasiInverse_quasiIso (f : Hom A B) (hf : f.QuasiIso) :
     Hom.quasiIso_of_bijective (f.toQuotientCohomology.inverse hf)
       (LinearEquiv.ofBijective f.toQuotientCohomology.f hf).symm.bijective
   exact Hom.QuasiIso.comp
-    (Hom.QuasiIso.comp (cohomologyRetract A).embed_quasiIso hInv)
+    (Hom.QuasiIso.comp (deformationRetract_embed_quasiIso (cohomologyRetract A)) hInv)
     (cohomologyRetract B).project_quasiIso
 
 /-- Over a field, any quasi-isomorphism span `QuasiIsomorphic A B` yields a direct chain-level
