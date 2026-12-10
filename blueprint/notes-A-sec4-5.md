@@ -299,9 +299,11 @@ C18. **Charge lattice computations.**
    `offsets_fg` (C_0), `incidenceRelation_range_fg` (C_1), `incidenceCharge_fg` (B_Y / B_Σ),
    `matchCharge_fg` (B_YM), `quotient_fg` (quotients of finitely generated additive groups),
    `sewingCharge_fg` (the one-color `Γ`). `incidenceRelation_range_fg` records that C_1 itself is
-   finitely generated.
-   Still open: the "explicit" structure theorem (Smith normal form / presentation) and the
-   orthogonality claim of M 2711-2718; neither is formalized. The page-side presentation is in
+   finitely generated. `Paper/ChargeStructure.lean` proves the existential structure theorem
+   for these models: the quotient by torsion is free of finite rank, giving
+   `G ≃ ℤ^r ⊕ torsion(G)`, and the torsion subgroup is a finite direct sum of cyclic groups
+   `ZMod dᵢ`. The invariant factors of the general interface presentations are uncomputed.
+   The orthogonality claim of M 2711-2718 remains open. The page-side presentation is in
    `Paper/PageChargeTorsion.lean`; the Y-side concrete slot data is not yet connected to this model.
  - M 2749-2754: kernel of the first offset functional on 2 Lambda_e is 2 Z x_l, its image under the second
    functional is 2|det_e| Z. S. `Lib/Algebra/OffsetFunctional.lean` proves the kernel (`even_smul_of_even`),
@@ -317,7 +319,7 @@ C18. **Charge lattice computations.**
    literal `B_YM` from C_0(Y); the identification with the concrete interface charge group
    is A12/II.10 and remains open.
  - Prop 5.2: torsion of Gamma is (Z/2)^5 (M 2795-2844). In progress: `Paper/ChargeTorsion.lean` proves the match part (`matchChargeTorsionEquiv`, `slotChargeTorsionEquiv`), `Paper/PageChargeTorsion.lean` proves the torsion of one connected page quotient is `ZMod 2` (`torsionEquiv`), and `Paper/PageTorsionSum.lean` assembles the three page quotients into `torsion (G₁.B × G₂.B × G₃.B) ≃+ ZMod 2 × ZMod 2 × ZMod 2` (`pageTorsionEquiv`, `card_pageTorsion`) directly by the product rule for torsion subgroups (`torsion_prod`). `Paper/GammaTorsion.lean` then forms `Γ = (B₁ × B₂ × B₃) × SlotChargeGroup` (the formal model of X l.2790) and proves `torsion Γ ≃+ (ZMod 2)^5` (`gammaTorsionEquiv`, `card_torsion_gamma`). `Paper/GammaTorsion.lean` also proves `two_nsmul_torsion_gamma` (Γ is elementary abelian) and `gammaTorsionEquivPi` (the same equivalence onto `Fin 5 → ZMod 2`); `Paper/ChargeRecipients.lean` instantiates the m-recipient statement for the formal model: `GammaPow m`, `gammaPowTorsionEquiv`, `card_torsion_gamma_pow` (order `2 ^ (5*m)`) and `two_nsmul_torsion_gamma_pow` (#1702). `Lib/Algebra/MatchTorsion.lean` has the polygon/match-matrix identities. Not formalized: the three page quotients as the quotients of one page-relation system; the split `Γ = B_Σ ⊕ B_YM`; and the identification of `Γ` with the product of the match and page presentations; the single-recipient `(Z/2)^5` conclusion is therefore still not a theorem in the repo.
- - Quantum-torus twist: a Lambda-graded family of invertible objects with l_k l_k' = l_{k+k'}[<k,k'>/2] is associative (cocycle check). S. In progress: `Lib/Algebra/RadialLambda.lean` formalizes the integral-valued cocycle on Lambda and its 2-cocycle identity (`detPair_cocycle_div_two`); the H^3(Z^2, k*) = 0 step that turns this into associativity is not formalized. Opened as #1632.
+ - Quantum-torus twist: a Lambda-graded family of invertible objects with l_k l_k' = l_{k+k'}[<k,k'>/2] is associative (cocycle check). S. In progress: `Lib/Algebra/RadialLambda.lean` formalizes the integral-valued cocycle on Lambda and its 2-cocycle identity (`detPair_cocycle_div_two`). The $H^3(\Lambda, k^×) = 0$ trivialization is packaged in `Lib/Algebra/RadialAssociator.lean` (`associator_trivialize`, `associator_cohomologous`). The tensor-category coherence argument (graded lines, associator from the associator of vector spaces, $\alpha$ trivialized by a natural monoidal isomorphism) is not formalized. Opened as #1632.
 
 C19. **Orthogonal decomposition splits derived tensor products** (M 3033-3038): if C = C_1 + C_2 with no Homs between the summands, then M (x)^L_C N = M (x)^L_{C_1} N + M (x)^L_{C_2} N at chain level (bar strings stay in one summand). M (needs a bar-construction API for dg or linear categories; not in Mathlib).
 
