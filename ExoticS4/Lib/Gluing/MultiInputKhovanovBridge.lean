@@ -888,7 +888,7 @@ abbrev toBallReadings : KhovanovBallReadings T :=
     G.toSplitPresentationFamily.shell B = G.exterior B :=
   rfl
 
-@[simp] theorem toBallReadings_eval {ℓ : FramedLink} (B : BallFilling T.linkHomology ℓ) :
+theorem toBallReadings_eval {ℓ : FramedLink} (B : BallFilling T.linkHomology ℓ) :
     G.toBallReadings.eval B =
       T.cobordismMap (G.exterior B.geometry)
         ((G.pres B.link).states (PiTensorProduct.tprod k B.label)) :=
