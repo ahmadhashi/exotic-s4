@@ -1786,6 +1786,7 @@ import ExoticS4.Paper.Handles.CableLegs
 import ExoticS4.Paper.Handles.CableUnitLift
 import ExoticS4.Paper.Handles.CableVacuumTrace
 import ExoticS4.Paper.Handles.CleavedCable
+import ExoticS4.Paper.Handles.CleavedPolygonAssembly
 import ExoticS4.Paper.Handles.CleavedSkeleta
 import ExoticS4.Paper.Handles.ConstantCuffDensity
 import ExoticS4.Paper.Handles.CuffAdjointChart
