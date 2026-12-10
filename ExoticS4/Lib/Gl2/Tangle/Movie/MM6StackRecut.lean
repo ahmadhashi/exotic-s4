@@ -501,16 +501,16 @@ def stackLeftUnitEquiv {E : Type} [DecidableEq E] (W : Web (Fin 3) E) :
         · simp [h0, h1]
 
 /-- Second subdivision stage for `stackLeftUnitWebRecut`. -/
-def stackLeftStage2 {E : Type} [Fintype E] [DecidableEq E] (W : Web (Fin 3) E) :
+def stackLeftStage2 {E : Type} [DecidableEq E] (W : Web (Fin 3) E) :
     Web (Fin 3) (Option (Option E)) :=
   (W.subdivide (W.out 0)).subdivide (some (W.out 1))
 
 /-- Third subdivision site for `stackLeftUnitWebRecut`. -/
-def stackLeftSite3 {E : Type} [Fintype E] [DecidableEq E] (W : Web (Fin 3) E) :
+def stackLeftSite3 {E : Type} [DecidableEq E] (W : Web (Fin 3) E) :
     Option (Option E) :=
   (stackLeftStage2 W).next ((stackLeftStage2 W).out 2)
 
-private theorem stackLeftStage2_next {E : Type} [Fintype E] [DecidableEq E] (W : Web (Fin 3) E) :
+private theorem stackLeftStage2_next {E : Type} [DecidableEq E] (W : Web (Fin 3) E) :
     (stackLeftStage2 W).next (some none) = some (some (W.out 0)) ∧
     (stackLeftStage2 W).next none = some (some (W.out 1)) ∧
     ∀ p : E, (stackLeftStage2 W).next (some (some p)) =
@@ -528,7 +528,7 @@ private theorem stackLeftStage2_next {E : Type} [Fintype E] [DecidableEq E] (W :
       · simp [stackLeftStage2, Web.subdivide, Web.surgery, Web.addCircle, swap_apply_def, h1]
       · simp [stackLeftStage2, Web.subdivide, Web.surgery, Web.addCircle, swap_apply_def, h0, h1]
 
-private theorem stackLeftWeb_eq {E : Type} [Fintype E] [DecidableEq E] (W : Web (Fin 3) E) :
+private theorem stackLeftWeb_eq {E : Type} [DecidableEq E] (W : Web (Fin 3) E) :
     ((stackLeftStage2 W).subdivide (stackLeftSite3 W)).relabel (stackLeftUnitEquiv W) =
       stackWeb strandsWeb W := by
   have h01 : W.out 0 ≠ W.out 1 := fun h => by cases W.out.injective h
@@ -845,26 +845,26 @@ def stackRightUnitEquiv {E : Type} [DecidableEq E] (W : Web (Fin 3) E) :
     · fin_cases c <;> simp
 
 /-- First subdivision stage for `stackRightUnitWebRecut`. -/
-def stackRightStage1 {E : Type} [Fintype E] [DecidableEq E] (W : Web (Fin 3) E) :
+def stackRightStage1 {E : Type} [DecidableEq E] (W : Web (Fin 3) E) :
     Web (Fin 3) (Option E) :=
   W.subdivide (W.out 2)
 
 /-- Second subdivision site for `stackRightUnitWebRecut`. -/
-def stackRightSite2 {E : Type} [Fintype E] [DecidableEq E] (W : Web (Fin 3) E) :
+def stackRightSite2 {E : Type} [DecidableEq E] (W : Web (Fin 3) E) :
     Option E :=
   (stackRightStage1 W).next ((stackRightStage1 W).out 0)
 
 /-- Second subdivision stage for `stackRightUnitWebRecut`. -/
-def stackRightStage2 {E : Type} [Fintype E] [DecidableEq E] (W : Web (Fin 3) E) :
+def stackRightStage2 {E : Type} [DecidableEq E] (W : Web (Fin 3) E) :
     Web (Fin 3) (Option (Option E)) :=
   (stackRightStage1 W).subdivide (stackRightSite2 W)
 
 /-- Third subdivision site for `stackRightUnitWebRecut`. -/
-def stackRightSite3 {E : Type} [Fintype E] [DecidableEq E] (W : Web (Fin 3) E) :
+def stackRightSite3 {E : Type} [DecidableEq E] (W : Web (Fin 3) E) :
     Option (Option E) :=
   (stackRightStage2 W).next ((stackRightStage2 W).out 1)
 
-private theorem stackRightStage1_next {E : Type} [Fintype E] [DecidableEq E] (W : Web (Fin 3) E) :
+private theorem stackRightStage1_next {E : Type} [DecidableEq E] (W : Web (Fin 3) E) :
     (stackRightStage1 W).next none = some (W.out 2) ∧
     ∀ p : E, (stackRightStage1 W).next (some p) =
       if W.next p = W.out 2 then none else some (W.next p) := by
@@ -872,7 +872,7 @@ private theorem stackRightStage1_next {E : Type} [Fintype E] [DecidableEq E] (W 
   by_cases h : W.next p = W.out 2 <;>
     simp [stackRightStage1, Web.subdivide, Web.surgery, Web.addCircle, swap_apply_def, h]
 
-private theorem stackRightWeb_eq {E : Type} [Fintype E] [DecidableEq E] (W : Web (Fin 3) E) :
+private theorem stackRightWeb_eq {E : Type} [DecidableEq E] (W : Web (Fin 3) E) :
     ((stackRightStage2 W).subdivide (stackRightSite3 W)).relabel (stackRightUnitEquiv W) =
       stackWeb W strandsWeb := by
   have h01 : W.out 0 ≠ W.out 1 := fun h => by cases W.out.injective h
